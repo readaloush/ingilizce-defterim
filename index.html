@@ -41,7 +41,7 @@ mark{background:linear-gradient(transparent 35%,var(--hls) 35%,var(--hls) 90%,tr
 .by b{color:var(--red)}
 .by:hover{text-decoration:underline}
 .nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px;border:2px solid transparent;min-height:40px;display:inline-flex;align-items:center}
+.nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 9px;border-radius:8px;border:2px solid transparent;min-height:40px;display:inline-flex;align-items:center}
 .nav a:hover{border-color:var(--line)}
 .nav a.on{background:var(--ink);color:var(--bg)}
 .thm{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--card);font-weight:700;font-size:14px}
@@ -49,7 +49,7 @@ mark{background:linear-gradient(transparent 35%,var(--hls) 35%,var(--hls) 90%,tr
 .thm .moon{display:none}
 .isdark .thm .sun{display:none}
 .isdark .thm .moon{display:inline}
-.srch{flex:1 1 200px;max-width:280px;position:relative}
+.srch{flex:1 1 160px;max-width:230px;position:relative}
 .srch input{width:100%;min-height:42px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font-size:16px}
 .res{position:absolute;top:48px;left:0;right:0;background:var(--card);border:2px solid var(--ink);border-radius:10px;max-height:340px;overflow:auto;display:none;box-shadow:4px 4px 0 var(--ink)}
 .res a{display:block;padding:10px 12px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);font-size:15px}
@@ -182,13 +182,13 @@ textarea{width:100%;min-height:220px;border:2px solid var(--ink);border-radius:1
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:36px;flex-wrap:wrap}
 </style>
 <style>
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin-top:8px}
 .tool{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:16px;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
 .tool:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .tool b{font-size:18px;display:block}
 .tool small{color:var(--soft);font-size:14px;line-height:1.35;display:block}
 .ti{flex:none;display:grid;place-items:center}
-@media(max-width:760px){.tools{grid-template-columns:1fr}}
+
 .chip{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:2px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:700}
 .chip:hover{border-color:var(--ink)}
 .credit{display:flex;gap:14px;align-items:center;flex-wrap:wrap;width:100%;background:var(--hl);color:var(--hlt);border:2px solid var(--ink);border-radius:12px;padding:16px 18px;margin-bottom:16px}
@@ -336,6 +336,60 @@ textarea{width:100%;min-height:220px;border:2px solid var(--ink);border-radius:1
 @media(max-width:760px){.lvhead{grid-template-columns:1fr}.lvtabs a{font-size:18px}.lvtabs a small{font-size:10px}}
 @media(max-width:600px){.step em{display:none}.step span{font-size:11px}}
 </style>
+<style>
+.spk{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0;vertical-align:middle;margin-right:4px}
+.spk:hover{border-color:var(--ink);background:var(--hl);color:var(--hlt)}
+.spk.on{background:var(--red);border-color:var(--red);color:#fff}
+.exs .en{display:flex;gap:8px;align-items:flex-start}
+.exs .en .spk{width:28px;height:28px;margin-top:-2px}
+.rex .spk{width:28px;height:28px}
+.daily{margin-top:24px}
+.dhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.dsub{color:var(--soft);margin:6px 0 0}
+.streak{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;background:var(--hl);color:var(--hlt);border:2px solid var(--ink);border-radius:12px;padding:10px 14px}
+.streak b{font-size:34px;line-height:1;grid-row:span 2}
+.streak span{font-weight:700;font-size:14px}
+.dots{display:flex;gap:4px}
+.dots i{width:14px;height:14px;border-radius:4px;border:2px solid var(--hlt);opacity:.5}
+.dots i.on{background:var(--ok);border-color:var(--ok);opacity:1}
+.dok{color:var(--ok);font-size:20px;margin:12px 0 0}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:22px}
+.vlv{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border:3px solid var(--c);border-radius:14px;padding:16px;background:var(--card);min-height:150px}
+.vlv b{font-size:40px;line-height:1;color:var(--c)}
+.vlv span{font-weight:700}
+.vlv small{color:var(--soft)}
+.vlv:hover{background:var(--grid)}
+.fcwrap{max-width:560px;margin:22px auto 0}
+.fcbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;margin-bottom:10px}
+.fcbar input{width:20px;height:20px;accent-color:var(--ink)}
+.fc{position:relative;height:300px;perspective:1200px;cursor:pointer;outline:none}
+.fcf,.fcb{position:absolute;inset:0;border:3px solid var(--ink);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;backface-visibility:hidden;transition:transform .5s;box-shadow:6px 6px 0 var(--ink)}
+.fcf{background:var(--card)}
+.fcb{background:var(--hl);color:var(--hlt);transform:rotateY(180deg)}
+.fc.flip .fcf{transform:rotateY(180deg)}
+.fc.flip .fcb{transform:rotateY(360deg)}
+.fcf b,.fcb b{font-size:clamp(30px,6vw,44px);line-height:1.1}
+.fcf span{color:var(--soft)}
+.fcb span{font-size:18px}
+.fc:focus-visible .fcf,.fc:focus-visible .fcb{outline:3px solid var(--b2);outline-offset:3px}
+.fcbtns{justify-content:center;margin-top:22px}
+.fcbtns .btn{min-width:150px;justify-content:center}
+.fchint{text-align:center;color:var(--soft);font-size:14px}
+.tabs a{border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--card);padding:8px 14px;min-height:42px;font-weight:700;font-size:14px;margin-bottom:-2px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.tabs a.on{border-color:var(--ink);background:var(--hl);color:var(--hlt)}
+.tips{list-style:none;padding:0;display:grid;gap:8px}
+.tips li{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tips .tag{flex:none;min-width:84px;justify-content:center}
+.phr{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.phr li{display:flex;gap:8px;align-items:center;font-size:15px}
+.phr .spk{width:28px;height:28px}
+.phr.big li{font-size:17px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.cue{margin-top:16px;border:2px solid var(--ink);border-radius:12px;padding:18px 20px;background:var(--card);box-shadow:4px 4px 0 var(--ink);font-size:17px}
+.cueq{display:flex;gap:10px;align-items:center;font-size:19px;margin:0 0 8px}
+.cue ul{margin:6px 0 0}
+@media(max-width:600px){.fc{height:260px}}
+</style>
+<style>@media(min-width:761px) and (max-width:1180px){.nav a{padding:8px 7px;font-size:13px}.thm .thl{display:none}.srch{max-width:180px}}@media(min-width:761px) and (max-width:1100px){.srch{display:none}}</style>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const L=[];
@@ -928,6 +982,64 @@ fill:[["The study ___ (show → resmi) that the method is effective.","demonstra
 mc:[["Which is more academic?",["We got good results.","Promising results were obtained.","The results were really good.","We had nice results."],1,"Passive + resmi kelime."],["Which sentence uses hedging?",["This proves everything.","This clearly shows the truth.","This may indicate a correlation.","This is 100% correct."],2,"may indicate: temkinli dil."],["Formal synonym for 'a lot of':",["loads of","tons of","a considerable amount of","lots of"],2,"Resmi: a considerable amount of."]],
 w:{task:"Bir profesöre veya işverene resmi bir e-posta yaz: bir proje hakkında bilgi iste.",min:100,check:["Resmi selamlama ve kapanış","Kısaltma kullanma (don't yerine do not)","En az 2 nominalisation","Hedging (would, may)"],model:"Dear Professor Demir,<br>I am writing to request further information regarding the research project on Gulf Arabic speech recognition. Following our discussion last week, I would like to clarify the expected scope of the data collection. In particular, I would be grateful for guidance on the selection of evaluation metrics. It may also be useful to arrange a short meeting to discuss the timeline.<br>Thank you for your consideration.<br>Yours sincerely,<br>Yusuf Kaya"}
 });
+/* Ek dersler: doğru seviyeye, doğru sıraya yerleştirilir */
+const insAfter=(after,o)=>{const i=L.findIndex(x=>x.id===after);L.splice(i+1,0,o)};
+insAfter("a1-to-be",{
+id:"a1-pronouns",lv:"A1",t:"Pronouns and Possessives",tr:"Zamirler ve iyelik (I, me, my, mine)",
+intro:"İngilizcede kişiyi gösteren kelimeler cümledeki görevine göre değişir: özne (I), nesne (me), iyelik sıfatı (my) ve iyelik zamiri (mine).",
+sec:[
+{h:"Dört tablo bir arada",table:[["Özne","Nesne","İyelik sıfatı","İyelik zamiri"],["I","me","my","mine"],["you","you","your","yours"],["he","him","his","his"],["she","her","her","hers"],["it","it","its","-"],["we","us","our","ours"],["they","them","their","theirs"]]},
+{h:"Nasıl kullanılır?",ex:[["<b>I</b> like football.","Ben futbolu severim. (özne, fiilden önce)"],["She called <b>me</b>.","Beni aradı. (nesne, fiilden sonra)"],["This is <b>my</b> car.","Bu benim arabam. (iyelik sıfatı + isim)"],["This car is <b>mine</b>.","Bu araba benim. (iyelik zamiri, isimsiz)"],["Ali's phone / the students' books","Ali'nin telefonu / öğrencilerin kitapları ('s ile iyelik)"]],note:"its (onun) ile it's (it is) farklıdır: The dog wagged its tail. / It's cold."}
+],
+fill:[["___ am a student. (ben)","i"],["Can you help ___? (bana)","me"],["This is ___ book. (benim)","my"],["That house is ___. (onların)","theirs"],["She loves ___ job. (onun, kadın)","her"],["We called ___ yesterday. (onu, erkek)","him"],["The cat is eating ___ food.","its"]],
+mc:[["Is this pen ___?",["your","yours","you","you're"],1,"İsim yok: yours."],["___ are my friends.",["Them","Their","They","Theirs"],2,"Özne: they."],["I saw ___ at the party.",["she","her","hers","his"],1,"Nesne: her."]],
+w:{task:"Ailenden ve arkadaşlarından bahset: kimin neyi var, kim kimi seviyor?",min:50,check:["En az 3 özne zamiri","En az 2 nesne zamiri","my / his / her / their","mine / yours gibi bir iyelik zamiri"],model:"My family is small. My father is a driver and his car is very old. My mother loves her garden. I have a brother. He is younger than me and we share our room. His desk is next to mine. My friends often visit us and we play games. Their favourite game is chess."}
+});
+insAfter("a2-past-simple",{
+id:"a2-present-perfect",lv:"A2",t:"Present Perfect",tr:"Yakın geçmiş / deneyim (have done)",
+intro:"Present perfect geçmiş ile şimdi arasında bir köprüdür. Zamanı belli olmayan deneyimler ve sonucu şimdi önemli olan olaylar için kullanılır.",
+sec:[
+{h:"Yapı",f:"have / has + V3",ex:[["I <b>have visited</b> Istanbul.","İstanbul'u ziyaret ettim. (deneyim, ne zaman önemli değil)"],["She <b>has lost</b> her keys.","Anahtarlarını kaybetti. (şimdi hâlâ yok)"],["We <b>haven't eaten</b> yet.","Henüz yemedik."],["<b>Have</b> you ever <b>been</b> to Dubai?","Hiç Dubai'ye gittin mi?"]]},
+{h:"Sık kullanılan kelimeler",table:[["Kelime","Anlam","Örnek"],["ever","hiç (soruda)","Have you <b>ever</b> seen snow?"],["never","hiç (olumsuz anlam)","I have <b>never</b> flown."],["already","çoktan, zaten","I have <b>already</b> finished."],["yet","henüz (olumsuz/soru)","Has he arrived <b>yet</b>?"],["just","az önce","She has <b>just</b> left."],["for","süre","for two years"],["since","başlangıç noktası","since 2022"]]},
+{h:"been ve gone",ex:[["He <b>has been</b> to London.","Londra'ya gitti ve döndü."],["He <b>has gone</b> to London.","Londra'ya gitti, hâlâ orada."]]}
+],
+fill:[["I ___ (finish) my homework.","have finished"],["She ___ (never/see) the sea.","has never seen"],["___ you ever ___ (eat) sushi?","have, eaten"],["They ___ (not/arrive) yet.","haven't arrived|have not arrived"],["We have lived here ___ 2020.","since"],["He has worked here ___ five years.","for"],["I have ___ had lunch. (az önce)","just"]],
+mc:[["Have you ___ been to Paris?",["ever","yet","since","ago"],0,"Deneyim sorusu: ever."],["She ___ already left.",["have","has","is","did"],1,"she: has."],["I have known him ___ 2019.",["for","since","ago","from"],1,"Başlangıç noktası: since."]],
+w:{task:"Hayatında yaptığın ve hiç yapmadığın şeyleri anlat.",min:60,check:["ever / never","already / yet","for / since","been ve gone"],model:"I have lived in Turkey since 2018. I have visited many cities, but I have never been to the east of the country. I have already learned Turkish and now I am learning English. I have never flown in a helicopter, but I have travelled by ship. My brother has gone to Germany, so he isn't here now. Have you ever been abroad?"}
+});
+insAfter("a2-comparatives",{
+id:"a2-adverbs",lv:"A2",t:"Adjectives and Adverbs",tr:"Sıfatlar ve zarflar (quick / quickly)",
+intro:"<b>Sıfat</b> bir ismi, <b>zarf</b> bir fiili anlatır. Çoğu zarf, sıfata <b>-ly</b> eklenerek yapılır.",
+sec:[
+{h:"Sıfat mı zarf mı?",ex:[["She is a <b>careful</b> driver.","Dikkatli bir sürücü. (sıfat + isim)"],["She drives <b>carefully</b>.","Dikkatli sürer. (fiil + zarf)"],["The test was <b>easy</b>.","Test kolaydı. (be + sıfat)"],["I passed the test <b>easily</b>.","Testi kolayca geçtim."]]},
+{h:"Kurallar ve istisnalar",table:[["Sıfat","Zarf","Not"],["quick","quickly","+ ly"],["happy","happily","y → ily"],["gentle","gently","-le → -ly"],["good","well","düzensiz"],["fast","fast","aynı"],["hard","hard","aynı (hardly = neredeyse hiç!)"],["late","late","aynı (lately = son zamanlarda)"]],note:"look, feel, seem, taste, smell, sound fiillerinden sonra sıfat gelir: You look tired. The food smells good."}
+],
+fill:[["He speaks English very ___. (good)","well"],["She sang ___. (beautiful)","beautifully"],["This soup tastes ___. (delicious)","delicious"],["Please drive ___. (slow)","slowly"],["He works very ___. (hard)","hard"],["The children played ___. (happy)","happily"]],
+mc:[["She is a ___ swimmer.",["good","well","goodly","better"],0,"İsimden önce sıfat."],["You look ___.",["sadly","sad","sadness","sadder"],1,"look + sıfat."],["He ran ___ to catch the bus.",["fastly","fast","faster than","fasted"],1,"fast'in zarfı da fast."]],
+w:{task:"En iyi arkadaşını ve onun bir şeyleri nasıl yaptığını anlat.",min:60,check:["En az 4 sıfat","En az 4 zarf","good / well farkı","look veya feel + sıfat"],model:"My best friend Omar is a calm and friendly person. He speaks quietly and listens carefully. He is a good cook and he cooks very well. He drives slowly because he is careful. He works hard, but he always looks happy. When I feel sad, he talks to me kindly and I feel better quickly."}
+});
+insAfter("b1-all-tenses",{
+id:"b1-perfect-vs-past",lv:"B1",exam:false,t:"Present Perfect vs Past Simple",tr:"Present perfect mi, past simple mı?",
+intro:"İki zaman da geçmişi anlatır, ama farklı açıdan. Bu ayrım B1 ve IELTS sınavlarında en çok hata yapılan konulardan biridir.",
+sec:[
+{h:"Temel fark",table:[["","Past simple","Present perfect"],["Zaman belli mi?","Evet: yesterday, in 2020, ago","Hayır veya önemli değil"],["Şimdiyle bağlantı","Yok, iş bitti","Var: sonuç veya süre devam ediyor"],["Örnek","I <b>lost</b> my keys yesterday.","I <b>have lost</b> my keys. (hâlâ yok)"]]},
+{h:"Karşılaştırmalı örnekler",ex:[["I <b>have been</b> to Dubai twice.","İki kez Dubai'ye gittim. (deneyim)"],["I <b>went</b> to Dubai last year.","Geçen yıl Dubai'ye gittim. (zaman belli)"],["She <b>has worked</b> here for 5 years.","5 yıldır burada çalışıyor. (hâlâ çalışıyor)"],["She <b>worked</b> there for 5 years.","Orada 5 yıl çalıştı. (artık çalışmıyor)"],["Have you finished? Yes, I <b>finished</b> an hour ago.","Bitirdin mi? Evet, bir saat önce bitirdim."]],note:"Bir konuşma genelde present perfect ile başlar, detaylar past simple ile verilir."}
+],
+fill:[["I ___ (see) that film last week.","saw"],["I ___ (see) that film three times.","have seen"],["She ___ (live) in Konya since 2021.","has lived|has been living"],["When ___ you ___ (start) your job?","did, start"],["They ___ (not/call) me yet.","haven't called|have not called"],["We ___ (meet) in 2019.","met"],["___ you ever ___ (try) Thai food?","have, tried"],["He ___ (break) his leg two years ago.","broke"]],
+mc:[["I ___ my wallet. Can you help me find it?",["lost","have lost","was losing","had lost"],1,"Sonuç şimdi önemli: have lost."],["Shakespeare ___ many plays.",["has written","wrote","writes","was writing"],1,"Ölmüş kişi, bitmiş dönem: past simple."],["I ___ him since we were children.",["knew","have known","know","was knowing"],1,"since: present perfect."],["She ___ to Paris in 2023.",["has gone","went","has been","goes"],1,"Zaman belli: past simple."]],
+w:{task:"Bir iş görüşmesinde deneyimlerini anlattığını düşün. Genel deneyimler için present perfect, detaylar için past simple kullan.",min:100,check:["Present perfect ile en az 3 deneyim","Past simple ile tarihli detaylar","for / since","ever / never veya already / yet"],model:"I have worked as an engineer for two years. I have designed several electronic products and I have written firmware for microcontrollers. In 2025, I joined a robotics project at university, and we won a prize at a festival. Last year I started working at a technology company. I have never worked abroad, but I have always wanted to. I have already completed two online courses in machine learning."}
+});
+insAfter("b2-gerund-infinitive",{
+id:"b2-phrasal-verbs",lv:"B2",t:"Phrasal Verbs",tr:"Öbek fiiller (give up, look after...)",
+intro:"Phrasal verb, bir fiil ile bir edatın (up, out, off, on...) birleşerek yeni bir anlam oluşturmasıdır. Günlük İngilizcede ve dinleme sınavlarında çok sık geçer.",
+sec:[
+{h:"En sık kullanılan 16 phrasal verb",table:[["Phrasal verb","Anlam","Örnek"],["give up","bırakmak, vazgeçmek","I <b>gave up</b> smoking."],["look after","bakmak, ilgilenmek","She <b>looks after</b> her mother."],["look for","aramak","I'm <b>looking for</b> my keys."],["look forward to","dört gözle beklemek","I <b>look forward to</b> hearing from you."],["find out","öğrenmek, keşfetmek","I <b>found out</b> the truth."],["turn on / off","açmak / kapatmak","<b>Turn off</b> the lights."],["put off","ertelemek","They <b>put off</b> the meeting."],["carry on","devam etmek","<b>Carry on</b> working."],["get on with","iyi geçinmek","I <b>get on with</b> my boss."],["run out of","tükenmek","We've <b>run out of</b> milk."],["set up","kurmak","He <b>set up</b> his own company."],["take off","havalanmak / çıkarmak","The plane <b>took off</b>."],["bring up","büyütmek / gündeme getirmek","She was <b>brought up</b> in Aleppo."],["come across","rastlamak","I <b>came across</b> an old photo."],["deal with","ilgilenmek, halletmek","I'll <b>deal with</b> it."],["fill in","doldurmak (form)","<b>Fill in</b> this form."]]},
+{h:"Ayrılabilen ve ayrılamayan",p:"Bazı phrasal verb'lerde nesne ortaya girebilir. Nesne zamir (it, them) ise <b>mutlaka ortaya</b> girer.",ex:[["Turn <b>off the TV</b>. / Turn <b>the TV</b> off.","İkisi de doğru."],["Turn <b>it</b> off.","Doğru. (❌ Turn off it)"],["I'm looking <b>for my keys</b>.","look for ayrılmaz."]]}
+],
+fill:[["I'm trying to give ___ sugar.","up"],["Who looks ___ your children when you work?","after"],["We've run out ___ coffee.","of"],["Can you turn the music ___? It's too loud. (kapat)","off|down"],["I look forward ___ meeting you.","to"],["They put ___ the match because of the rain.","off"],["Please fill ___ this application form.","in|out"],["I came ___ an interesting article yesterday.","across"]],
+mc:[["I need to find ___ what time the train leaves.",["up","out","off","on"],1,"find out: öğrenmek."],["She set ___ her own business last year.",["up","out","off","in"],0,"set up: kurmak."],["Which is correct?",["Turn off it.","Turn it off.","Turn it of.","Turn off."],1,"Zamir ortaya girer."]],
+w:{task:"Bir arkadaşına zor bir haftanı anlatan bir mesaj yaz. En az 6 phrasal verb kullan.",min:100,check:["En az 6 farklı phrasal verb","Bir ayrılabilen phrasal verb + zamir (turn it off)","look forward to + -ing"],model:"Hi Sam, what a week! On Monday my laptop broke down, so I had to set up a new one. Then I found out that my project deadline had been brought forward. I nearly gave up, but my manager helped me deal with the problems. We also ran out of coffee in the office, which didn't help! On Friday the meeting was put off, so I finally had time to carry on with my work. I'm looking forward to seeing you at the weekend."}
+});
 /* Sınav: okuma, dinleme, yazma */
 const X=[];const WX=[];
 const TF=["True","False"];
@@ -1229,6 +1341,235 @@ R.push({id:"kural-wish",t:"Wish ve used to",d:"Keşke cümleleri ve eskiden / al
 {h:"used to / be used to / get used to",f:"used to + V1 &nbsp;|&nbsp; be used to + -ing &nbsp;|&nbsp; get used to + -ing",u:"eskiden yapardım / alışkınım / alışıyorum",ex:"I'm <b>used to working</b> late.",tr:"Geç saate kadar çalışmaya alışkınım.",neg:"",sig:""}]});
 R.push({id:"kural-irregular",t:"Düzensiz fiiller",d:"En çok kullanılan 45 düzensiz fiil: V1, V2, V3.",lesson:"a2-past-simple",verbs:[
 ["be","was / were","been","olmak"],["become","became","become","olmak, haline gelmek"],["begin","began","begun","başlamak"],["break","broke","broken","kırmak"],["bring","brought","brought","getirmek"],["build","built","built","inşa etmek"],["buy","bought","bought","satın almak"],["catch","caught","caught","yakalamak"],["choose","chose","chosen","seçmek"],["come","came","come","gelmek"],["cost","cost","cost","mal olmak"],["cut","cut","cut","kesmek"],["do","did","done","yapmak"],["drink","drank","drunk","içmek"],["drive","drove","driven","sürmek"],["eat","ate","eaten","yemek"],["fall","fell","fallen","düşmek"],["feel","felt","felt","hissetmek"],["find","found","found","bulmak"],["forget","forgot","forgotten","unutmak"],["get","got","got / gotten","almak, olmak"],["give","gave","given","vermek"],["go","went","gone","gitmek"],["have","had","had","sahip olmak"],["hear","heard","heard","duymak"],["keep","kept","kept","tutmak"],["know","knew","known","bilmek"],["leave","left","left","ayrılmak, bırakmak"],["lose","lost","lost","kaybetmek"],["make","made","made","yapmak"],["meet","met","met","tanışmak"],["pay","paid","paid","ödemek"],["put","put","put","koymak"],["read","read","read","okumak"],["run","ran","run","koşmak"],["say","said","said","söylemek"],["see","saw","seen","görmek"],["sell","sold","sold","satmak"],["send","sent","sent","göndermek"],["sleep","slept","slept","uyumak"],["speak","spoke","spoken","konuşmak"],["take","took","taken","almak"],["teach","taught","taught","öğretmek"],["think","thought","thought","düşünmek"],["write","wrote","written","yazmak"]]});
+/* Kelime kartları: "ingilizce|türkçe|örnek cümle" */
+const V={
+A1:{t:"Günlük hayat",w:`family|aile|My family is very big.
+friend|arkadaş|She is my best friend.
+house|ev|We live in a small house.
+kitchen|mutfak|My mother is in the kitchen.
+breakfast|kahvaltı|I have breakfast at seven.
+work|çalışmak / iş|I work in a factory.
+city|şehir|Konya is a big city.
+street|sokak|There is a shop on my street.
+water|su|Can I have some water, please?
+bread|ekmek|I buy bread every morning.
+money|para|I don't have much money.
+time|zaman / saat|What time is it?
+day|gün|Have a nice day!
+week|hafta|I go to the gym twice a week.
+year|yıl|I was born in 2002.
+morning|sabah|I study in the morning.
+night|gece|I sleep at eleven at night.
+big|büyük|They have a big car.
+small|küçük|My room is small.
+hot|sıcak|The tea is very hot.
+cold|soğuk|It's cold today.
+happy|mutlu|I am happy to see you.
+tired|yorgun|She is tired after work.
+cheap|ucuz|This shirt is cheap.
+expensive|pahalı|Dubai is very expensive.
+go|gitmek|I go to school by bus.
+come|gelmek|Come here, please.
+eat|yemek|We eat dinner at eight.
+drink|içmek|I drink tea every day.
+buy|satın almak|I want to buy a new phone.
+open|açmak|Please open the window.
+close|kapatmak|Close the door, please.
+read|okumak|I read a book every week.
+write|yazmak|Write your name here.
+speak|konuşmak|Do you speak English?
+live|yaşamak|I live in Konya.
+like|sevmek, hoşlanmak|I like football.
+want|istemek|I want a coffee.
+help|yardım etmek|Can you help me?
+learn|öğrenmek|I want to learn English.`},
+A2:{t:"Seyahat ve alışkanlıklar",w:`journey|yolculuk|The journey took five hours.
+ticket|bilet|I bought a train ticket online.
+luggage|bagaj|My luggage is too heavy.
+passport|pasaport|Don't forget your passport.
+abroad|yurt dışında|I want to work abroad.
+weather|hava durumu|The weather is lovely today.
+holiday|tatil|We went on holiday to Antalya.
+neighbour|komşu|My neighbour is very friendly.
+healthy|sağlıklı|Fruit is healthy.
+dangerous|tehlikeli|Driving fast is dangerous.
+quiet|sessiz|The library is very quiet.
+noisy|gürültülü|The street is noisy at night.
+crowded|kalabalık|The bus was crowded this morning.
+borrow|ödünç almak|Can I borrow your pen?
+lend|ödünç vermek|I can lend you some money.
+arrive|varmak|We arrived at midnight.
+leave|ayrılmak|The train leaves at nine.
+forget|unutmak|I always forget his name.
+remember|hatırlamak|Do you remember me?
+choose|seçmek|Choose one answer.
+decide|karar vermek|I decided to stay home.
+explain|açıklamak|Can you explain this word?
+invite|davet etmek|They invited us to dinner.
+prefer|tercih etmek|I prefer tea to coffee.
+spend|harcamak / geçirmek|I spent the day at the beach.
+save|biriktirmek / kurtarmak|I'm saving money for a car.
+earn|kazanmak (para)|He earns a good salary.
+receive|almak (teslim)|I received your email.
+send|göndermek|Send me a message.
+always|her zaman|She always arrives on time.
+usually|genellikle|I usually walk to work.
+sometimes|bazen|Sometimes I cook dinner.
+rarely|nadiren|We rarely eat out.
+already|zaten, çoktan|I have already eaten.
+enough|yeterli|We don't have enough time.
+during|boyunca, esnasında|I slept during the film.
+until|-e kadar|Wait until I come back.
+appointment|randevu|I have a doctor's appointment.
+customer|müşteri|The customer was angry.
+receipt|fiş, makbuz|Keep the receipt.`},
+B1:{t:"İş, eğitim ve fikirler",w:`advantage|avantaj|Living in a city has many advantages.
+disadvantage|dezavantaj|The main disadvantage is the cost.
+experience|deneyim|Do you have any work experience?
+opportunity|fırsat|This job is a great opportunity.
+skill|beceri|Communication is an important skill.
+improve|geliştirmek|I want to improve my English.
+achieve|başarmak|She achieved her goals.
+manage|yönetmek / başarmak|He manages a team of ten.
+require|gerektirmek|This job requires a degree.
+apply|başvurmak|I applied for a job in Dubai.
+attend|katılmak|I attended a conference last week.
+avoid|kaçınmak|Try to avoid sugar.
+suggest|önermek|I suggest taking a taxi.
+recommend|tavsiye etmek|Can you recommend a good book?
+complain|şikayet etmek|He always complains about the food.
+encourage|cesaretlendirmek|My teacher encouraged me to apply.
+increase|artmak, artırmak|Prices have increased.
+reduce|azaltmak|We need to reduce costs.
+environment|çevre|We must protect the environment.
+pollution|kirlilik|Air pollution is a big problem.
+technology|teknoloji|Technology changes very fast.
+research|araştırma|She is doing research on AI.
+knowledge|bilgi|Knowledge is power.
+solution|çözüm|We found a solution.
+reason|sebep|What is the reason for the delay?
+result|sonuç|The results were surprising.
+average|ortalama|The average age is 30.
+available|müsait, mevcut|Are you available tomorrow?
+responsible|sorumlu|Who is responsible for this?
+reliable|güvenilir|He is a reliable worker.
+efficient|verimli|This machine is very efficient.
+essential|gerekli, temel|Water is essential for life.
+obvious|açık, belli|The answer is obvious.
+probably|muhtemelen|It will probably rain.
+however|ancak|It's cheap. However, it's slow.
+although|-e rağmen|Although it rained, we went out.
+therefore|bu yüzden|He was ill; therefore, he stayed home.
+instead|yerine|Let's walk instead of driving.
+deadline|son teslim tarihi|The deadline is Friday.
+colleague|iş arkadaşı|My colleagues are very helpful.`},
+B2:{t:"Tartışma ve akademik dil",w:`significant|önemli, kayda değer|There was a significant increase in sales.
+consequence|sonuç (genelde olumsuz)|Pollution has serious consequences.
+approach|yaklaşım|We need a new approach.
+issue|sorun, mesele|Climate change is a global issue.
+impact|etki|Technology has a huge impact on our lives.
+benefit|fayda|Exercise has many benefits.
+evidence|kanıt|There is no evidence for this claim.
+factor|etken|Cost is an important factor.
+trend|eğilim|There is a trend towards remote work.
+debate|tartışma|There is a debate about AI in schools.
+argue|savunmak, tartışmak|Some people argue that...
+claim|iddia etmek|He claims he is innocent.
+assume|varsaymak|Don't assume he knows.
+estimate|tahmin etmek|Experts estimate the cost at $1 million.
+contribute|katkıda bulunmak|Everyone contributed to the project.
+maintain|sürdürmek, korumak|It is hard to maintain a healthy diet.
+emphasise|vurgulamak|The report emphasises safety.
+demonstrate|göstermek, kanıtlamak|The results demonstrate the method works.
+overcome|üstesinden gelmek|She overcame many difficulties.
+rely on|güvenmek, bağlı olmak|We rely on public transport.
+cope with|başa çıkmak|How do you cope with stress?
+afford|gücü yetmek|I can't afford a new car.
+gradually|yavaş yavaş|Prices are gradually rising.
+considerably|önemli ölçüde|The situation has improved considerably.
+whereas|oysa|I like tea, whereas she likes coffee.
+despite|-e rağmen|Despite the rain, we went out.
+furthermore|ayrıca|Furthermore, it is cheaper.
+nevertheless|yine de|It was hard. Nevertheless, we finished.
+in terms of|açısından|In terms of cost, it is the best.
+on the other hand|öte yandan|On the other hand, it is slow.
+reluctant|isteksiz|He was reluctant to leave.
+controversial|tartışmalı|It is a controversial decision.
+sustainable|sürdürülebilir|We need sustainable energy.
+widespread|yaygın|Smartphone use is widespread.
+inevitable|kaçınılmaz|Change is inevitable.
+vital|hayati|Sleep is vital for health.
+substantial|büyük, önemli|They made a substantial profit.
+temporary|geçici|This is a temporary job.
+permanent|kalıcı|She found a permanent position.
+priority|öncelik|Safety is our top priority.`},
+C1:{t:"İleri ve profesyonel",w:`albeit|-se de, gerçi|It was a success, albeit a small one.
+ambiguous|belirsiz, çift anlamlı|The instructions were ambiguous.
+comprehensive|kapsamlı|We need a comprehensive plan.
+compelling|ikna edici, güçlü|She made a compelling argument.
+conventional|geleneksel|This is not a conventional method.
+discrepancy|tutarsızlık|There is a discrepancy in the data.
+endeavour|çaba|It was a difficult endeavour.
+feasible|uygulanabilir|Is this plan feasible?
+fluctuate|dalgalanmak|Prices fluctuate every month.
+hinder|engellemek|Bad weather hindered the work.
+implement|uygulamak|The company implemented new rules.
+inherent|doğasında olan|There are inherent risks in any business.
+mitigate|hafifletmek|We must mitigate the risks.
+notion|kavram, fikir|The notion of time is complex.
+plausible|akla yatkın|That is a plausible explanation.
+predominantly|ağırlıklı olarak|The staff are predominantly young.
+profound|derin|It had a profound effect on me.
+scrutiny|yakından inceleme|The plan is under scrutiny.
+undermine|baltalamak, zayıflatmak|This could undermine our efforts.
+unprecedented|eşi görülmemiş|The growth was unprecedented.
+viable|uygulanabilir, sürdürülebilir|Solar power is a viable option.
+whereby|ki bununla|a system whereby users can vote
+nonetheless|yine de|It was risky; nonetheless, they tried.
+notwithstanding|-e rağmen|Notwithstanding the cost, we agreed.
+to a certain extent|bir dereceye kadar|I agree to a certain extent.
+in light of|... ışığında|In light of the results, we changed the plan.
+underlying|altta yatan|What is the underlying cause?
+put forward|öne sürmek|She put forward a new idea.
+account for|açıklamak / oluşturmak|Women account for 60% of students.
+give rise to|yol açmak|The policy gave rise to protests.
+bear in mind|aklında tutmak|Bear in mind that it may change.
+a wide range of|geniş bir yelpaze|We offer a wide range of services.
+thorough|titiz, eksiksiz|He did a thorough job.
+meticulous|çok titiz|She is meticulous about details.
+resilient|dayanıklı|Children are very resilient.
+coherent|tutarlı|Write a coherent essay.
+concise|kısa ve öz|Keep your answer concise.
+articulate|derdini iyi anlatan|He is an articulate speaker.
+foster|teşvik etmek, geliştirmek|We want to foster creativity.
+leverage|faydalanmak|We can leverage new technology.`}};
+for(const k in V)V[k].w=V[k].w.trim().split("\n").map(l=>l.split("|"));
+/* IELTS General Training */
+const IE={
+format:[["Bölüm","Süre","İçerik"],["Listening","yaklaşık 30 dk","4 bölüm, 40 soru. Günlük konuşmalar ve kısa konuşmalar. Academic ile aynıdır."],["Reading","60 dk","3 bölüm, 40 soru. İlanlar, broşürler, iş yeri belgeleri ve genel bir uzun metin."],["Writing","60 dk","Task 1: mektup (en az 150 kelime, yaklaşık 20 dk). Task 2: deneme (en az 250 kelime, yaklaşık 40 dk). Task 2 puanın daha büyük kısmını oluşturur."],["Speaking","11 ila 14 dk","Sınav görevlisiyle yüz yüze 3 bölüm: kendini tanıtma, 1 dakika hazırlık + 2 dakika konuşma, tartışma."]],
+crit:[["Writing kriterleri","Ne demek?"],["Task Achievement / Response","Soruda istenen her şeye cevap verdin mi? Mektupta üç madde de var mı?"],["Coherence and Cohesion","Fikirler mantıklı sırada mı, paragraflar ve bağlaçlar doğru mu?"],["Lexical Resource","Kelime çeşitliliği ve doğru kelime seçimi"],["Grammatical Range and Accuracy","Farklı ve doğru gramer yapıları"]],
+scrit:[["Speaking kriterleri","Ne demek?"],["Fluency and Coherence","Akıcı ve düzenli konuşuyor musun?"],["Lexical Resource","Kelime çeşitliliği, deyimler"],["Grammatical Range and Accuracy","Karmaşık ve doğru cümleler"],["Pronunciation","Anlaşılır telaffuz, vurgu ve tonlama"]],
+letters:[
+{type:"Resmi (formal)",when:"Tanımadığın biri veya bir şirkete: şikayet, başvuru, bilgi isteme",open:"Dear Sir or Madam,",close:"Yours faithfully,",phr:["I am writing to complain about...","I am writing to enquire about...","I would be grateful if you could...","I look forward to hearing from you."]},
+{type:"Yarı resmi (semi-formal)",when:"Adını bildiğin ama yakın olmadığın biri: müdür, ev sahibi, komşu",open:"Dear Mr Smith,",close:"Yours sincerely,",phr:["I am writing to let you know that...","I was wondering if you could...","I would appreciate it if...","Thank you for your understanding."]},
+{type:"Samimi (informal)",when:"Arkadaş veya aile",open:"Dear Sara, / Hi Sara,",close:"Best wishes, / Love,",phr:["It was great to hear from you!","I'm writing to tell you about...","Why don't you...?","Can't wait to see you!"]}],
+t1:[
+{title:"Komşuya gürültü şikayeti",task:"Your neighbour has been making a lot of noise late at night. Write a letter to your neighbour. In your letter: describe the problem, explain how it is affecting you, suggest a solution.",model:"Dear Mr Wilson,<br>I am writing to let you know about a problem I have been having recently. For the past two weeks, there has been loud music coming from your flat until around two o'clock in the morning, especially on weekdays.<br>As I start work at seven, this has made it very difficult for me to get enough sleep. I have been feeling tired at work and I have found it hard to concentrate.<br>I completely understand that everyone enjoys music, and I do not want to cause any trouble. However, I would appreciate it if you could turn the volume down after eleven o'clock on weeknights. Perhaps we could also exchange phone numbers, so that I can contact you directly if there is a problem in future.<br>Thank you for your understanding.<br>Yours sincerely,<br>Yusuf Kaya"},
+{title:"Şirkete iş başvurusu",task:"You have seen an advertisement for a part-time job at a local hotel. Write a letter to the manager. In your letter: say which job you are interested in, describe your relevant experience, explain when you are available for an interview.",model:"Dear Sir or Madam,<br>I am writing to apply for the position of part-time receptionist, which was advertised on your website last week.<br>I have two years of experience working in customer service at a busy café, where I dealt with customers every day and handled bookings and payments. I speak English, Turkish and Arabic fluently, which I believe would be useful for welcoming international guests.<br>I am available for an interview on any weekday after four o'clock, and I could start work at the beginning of next month. I have attached my CV for your consideration.<br>I look forward to hearing from you.<br>Yours faithfully,<br>Yusuf Kaya"},
+{title:"Arkadaşa teşekkür",task:"A friend helped you when you moved to a new city. Write a letter to your friend. In your letter: thank your friend, describe your new home, invite your friend to visit.",model:"Dear Ahmet,<br>I hope you are well! I just wanted to say a huge thank you for all your help when I moved to Ankara. I honestly don't know what I would have done without you carrying all those heavy boxes.<br>I've settled in nicely now. My flat is on the fourth floor and it has a lovely view of the park. The kitchen is quite small, but the living room is big and bright, and there's a great little bakery just across the street.<br>Why don't you come and stay for a weekend next month? I could show you around the old town and we could try the famous restaurant near my place. Let me know which dates suit you.<br>Best wishes,<br>Yusuf"}],
+t2:[
+{title:"Teknoloji ve iletişim",task:"Some people believe that modern technology has made it easier for people to keep in touch, while others think it has made relationships weaker. Discuss both views and give your own opinion.",model:"Modern technology has transformed the way people communicate. While some argue that it has brought people closer together, others believe it has weakened the quality of our relationships. In my view, both opinions contain some truth.<br>On the one hand, technology makes it far easier to stay in contact. Video calls and messaging apps allow families who live in different countries to see and speak to each other every day, which would have been impossible a generation ago. Social media also helps people reconnect with old friends.<br>On the other hand, online communication can be shallow. Many people spend hours scrolling through their phones instead of talking to the people around them, and short messages cannot replace a real conversation.<br>In conclusion, I believe technology itself is not the problem. It can strengthen relationships if we use it to support face-to-face contact rather than replace it."},
+{title:"Şehirde mi kırsalda mı?",task:"More and more people are moving from the countryside to cities. Why is this happening? Is this a positive or negative development?",model:"In many countries, large numbers of people are leaving rural areas to live in cities. This essay will explain the main reasons for this trend and argue that, although it brings some benefits, it is largely a negative development.<br>The main reason is employment. Cities offer a much wider range of jobs and usually higher salaries, especially for young people with a university education. In addition, cities provide better access to hospitals, schools and entertainment.<br>However, this movement creates serious problems. Cities become overcrowded, housing becomes expensive and traffic and pollution increase. At the same time, villages lose their young population, and traditional ways of life may disappear.<br>In conclusion, people move to cities mainly for better opportunities, but this trend puts pressure on urban areas and weakens rural communities. Governments should invest in the countryside so that people do not feel they have to leave."},
+{title:"Okulda zorunlu dersler",task:"Some people think that all students should study a foreign language at school, while others believe it should be optional. To what extent do you agree that it should be compulsory?",model:"Whether foreign languages should be compulsory at school is a frequently debated question. I strongly agree that every student should learn at least one foreign language.<br>Firstly, language skills open doors in the job market. In a global economy, employers increasingly look for staff who can communicate with international partners and customers. A student who learns English or Arabic at school will have far more options later in life.<br>Secondly, learning a language develops the mind. Research suggests that bilingual people are often better at problem solving and concentrating. It also teaches students about other cultures, which encourages tolerance.<br>Some argue that students should be free to choose their subjects. However, young students cannot always predict which skills they will need in the future.<br>In conclusion, the benefits of language learning are so great that it should be compulsory for all students."}],
+essayTypes:[["Soru tipi","Nasıl anlarsın?","Yapı"],["Opinion (görüş)","To what extent do you agree or disagree?","Giriş + görüşün, 2 destek paragrafı, sonuç"],["Discussion (iki görüş)","Discuss both views and give your opinion.","Giriş, 1. görüş, 2. görüş, kendi görüşün ile sonuç"],["Advantages / Disadvantages","What are the advantages and disadvantages?","Giriş, avantajlar, dezavantajlar, sonuç"],["Problem / Solution","What problems does this cause? What can be done?","Giriş, sorunlar, çözümler, sonuç"],["Two-part question","Why is this happening? Is it positive?","Giriş, 1. sorunun cevabı, 2. sorunun cevabı, sonuç"]],
+p1:[["Work and study","Do you work or are you a student?","What do you like most about your job?","Why did you choose this field?"],["Hometown","Where are you from?","What do you like about your hometown?","Has it changed much in recent years?"],["Free time","What do you do in your free time?","Do you prefer spending time alone or with friends?","Is there a hobby you would like to start?"],["Food","What is your favourite food?","Do you like cooking?","Do you prefer eating at home or in restaurants?"],["Technology","How often do you use your phone?","What apps do you use most?","Could you live without the internet?"],["Weather","What kind of weather do you like?","Does the weather affect your mood?","What is the weather like in your country?"]],
+p2:[
+{cue:"Describe a skill you learned that was difficult.",points:["what the skill was","when and how you learned it","why it was difficult","and explain how you feel about it now."],p3:["Which skills are most important for young people today?","Is it better to learn skills from a teacher or online?","Do you think schools teach enough practical skills?"]},
+{cue:"Describe a place you visited that you would like to visit again.",points:["where it is","when you went there","what you did there","and explain why you would like to go back."],p3:["Why do people enjoy travelling?","How has tourism changed in your country?","What are the negative effects of tourism?"]},
+{cue:"Describe a person who has influenced you.",points:["who this person is","how you know them","what they have done","and explain how they have influenced you."],p3:["Who are the role models for young people today?","Do famous people have a responsibility to behave well?","How do parents influence their children's choices?"]},
+{cue:"Describe a piece of technology you find useful.",points:["what it is","how often you use it","what you use it for","and explain why it is useful to you."],p3:["How has technology changed the way people work?","Are there any dangers in depending on technology?","Will robots replace human workers in the future?"]}],
+tips:[["Writing","Task 2'ye 40 dakika ayır, önce yaz. Puanın daha büyük kısmı ondan gelir."],["Writing","Mektupta üç maddenin hepsine ayrı paragraf aç. Biri eksikse puan düşer."],["Writing","Yazmadan önce 3 ila 5 dakika plan yap: giriş, ana fikirler, örnekler, sonuç."],["Speaking","Kısa cevap verme. Cevap + sebep + örnek: I like it because... For example..."],["Speaking","Part 2'de 1 dakikalık hazırlıkta anahtar kelimeleri not al, cümle yazma."],["Listening","Sorulara ses başlamadan önce bak, cevabın kelime mi sayı mı olacağını tahmin et."],["Listening","Yazım hatası puan kaybettirir. Sayıları ve isimleri dikkatli yaz."],["Reading","Önce soruları oku, sonra metinde anahtar kelimeleri tara (skimming ve scanning)."],["Reading","True / False / Not Given'da metinde olmayan bilgi Not Given'dır, kendi bilgini kullanma."]]
+};
 
 </script>
 <script>
@@ -1243,6 +1584,10 @@ const SK={okuma:{t:"Okuma",d:"Metni oku, soruları cevapla. Her cevaptan sonra m
 const ICON={okuma:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M6 10c7-2 13-1 18 3v26c-5-4-11-5-18-3z" fill="var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 10c-7-2-13-1-18 3v26c5-4 11-5 18-3z" fill="var(--hl)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 18h8M11 23h8M11 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 dinleme:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M9 28v-4a15 15 0 0 1 30 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="6" y="26" width="9" height="14" rx="3" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><rect x="33" y="26" width="9" height="14" rx="3" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/></svg>',
 yazma:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="7" y="6" width="26" height="36" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M12 14h16M12 20h16M12 26h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M38 12l5 5-16 16-7 2 2-7z" fill="var(--hl)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>'};
+ICON.test='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M15 17l3 3 6-6M15 29l3 3 6-6" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 18h6M28 30h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
+ICON.kart='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="12" y="6" width="28" height="34" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5" transform="rotate(8 26 23)"/><rect x="7" y="9" width="28" height="34" rx="4" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><text x="21" y="31" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="13" fill="#18235a">Aa</text></svg>';
+ICON.ielts='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle cx="24" cy="22" r="14" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><path d="M17 34l-3 10 10-5 10 5-3-10" fill="var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><text x="24" y="27" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="12" fill="#18235a">7.0</text></svg>';
+ICON.kural='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><path d="M13 20h22M13 27h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
 const lvc=k=>LV.find(l=>l.k===k).c;
 const byId=Object.fromEntries(L.map(x=>[x.id,x]));
 const rById=Object.fromEntries(R.map(r=>[r.id,r]));
@@ -1291,6 +1636,9 @@ const fin=()=>{if(!done){done=true;cb()}};u.onend=fin;u.onerror=fin;
 try{SY.speak(u)}catch(e){fin()}
 const guard=setTimeout(fin,Math.max(9000,words*1000/rate));
 return()=>{done=true;clearTimeout(guard);stopSpeech()}};
+const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const spk=t=>`<button class="spk" data-say="${esc(strip(t))}" aria-label="Dinle" title="Dinle">${SPK}</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b)return;e.preventDefault();e.stopPropagation();stopSpeech();document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));b.classList.add("on");sayPart(b.dataset.say,b.dataset.l||"en",1,false,()=>b.classList.remove("on"))},true);
 const splitSent=t=>t.match(/[^.!?]+[.!?]*/g)?.map(s=>s.trim()).filter(Boolean)||[t];
 
 /* ---------- ilerleme ---------- */
@@ -1303,8 +1651,8 @@ const lvProg=k=>{const ls=L.filter(x=>x.lv===k);return ls.length?ls.reduce((a,x)
 
 /* ---------- üst menü ve arama ---------- */
 const nav=$("nav");
-const NAV=[["","Ana sayfa"],["sinav","Sınav yap"],["test","Test"],["kurallar","Kolay kurallar"],["yazilarim","Yazılarım"]];
-const drawNav=r=>{document.querySelector(".top").classList.remove("open");$("mbtn").setAttribute("aria-expanded","false");$("navlv").innerHTML=LV.map(l=>`<a href="#seviye-${l.k.toLowerCase()}" style="--c:${l.c}" class="${r==="seviye-"+l.k.toLowerCase()?"on":""}">${l.k} <small>${l.name}</small></a>`).join("");const sec=r.startsWith("sinav")?"sinav":r.startsWith("test")?"test":r.startsWith("kural")?"kurallar":r;nav.innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${sec===h?"on":""}">${t}</a>`).join("")};
+const NAV=[["","Ana sayfa"],["sinav","Sınav yap"],["test","Test"],["kelimeler","Kelimeler"],["ielts","IELTS"],["kurallar","Kurallar"],["yazilarim","Yazılarım"]];
+const drawNav=r=>{document.querySelector(".top").classList.remove("open");$("mbtn").setAttribute("aria-expanded","false");$("navlv").innerHTML=LV.map(l=>`<a href="#seviye-${l.k.toLowerCase()}" style="--c:${l.c}" class="${r==="seviye-"+l.k.toLowerCase()?"on":""}">${l.k} <small>${l.name}</small></a>`).join("");const sec=r.startsWith("sinav")?"sinav":r.startsWith("test")?"test":r.startsWith("kural")?"kurallar":r.startsWith("kelime")?"kelimeler":r.startsWith("ielts")?"ielts":r;nav.innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${sec===h?"on":""}">${t}</a>`).join("")};
 $("mbtn").onclick=()=>{const t=document.querySelector(".top");const o=t.classList.toggle("open");$("mbtn").setAttribute("aria-expanded",o)};
 const q=$("q"),res=$("res");
 q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();if(!v){res.style.display="none";return}
@@ -1321,13 +1669,14 @@ const bindReset=()=>{const b=$("reset");if(!b)return;b.onclick=()=>{if(b.dataset
 const card=x=>{const p=Math.round(prog(x.id)*100);return `<a class="card" href="#${x.id}"><span class="row"><span class="tag" style="background:${lvc(x.lv)}">${x.lv}</span>${x.exam?'<span class="exam">B1 sınavı</span>':""}</span><strong>${esc(x.t)}</strong><small>${esc(x.tr)}</small><span class="meta"><span class="pbar"><i style="width:${p}%"></i></span>${S.done[x.id]?"Bitti ✓":p+"%"}</span></a>`};
 const home=()=>{
 const exams=L.filter(x=>x.exam);const doneN=exams.filter(x=>S.done[x.id]).length;
-app.innerHTML=`<section class="hero"><div><h1>A1'den C1'e İngilizce, tek defterde</h1><p>Videolu konu anlatımı, alıştırmalar, okuma, dinleme ve yazma sınavları, konu testleri ve kolay kurallar. Hepsi Türkçe açıklamalı.</p><span class="note hand">B1 sınavına kadar: ${doneN} / ${exams.length} konu tamam</span><p class="pick-hint">Başlamak için bir seviyeye dokun →</p></div>
+app.innerHTML=`<section class="hero"><div><h1>A1'den C1'e İngilizce, tek defterde</h1><p>36 videolu ders, 200 kelime kartı, okuma, dinleme ve yazma sınavları, IELTS hazırlık, konu testleri ve kolay kurallar. Hepsi Türkçe açıklamalı ve sesli.</p><span class="note hand">B1 sınavına kadar: ${doneN} / ${exams.length} konu tamam</span><p class="pick-hint">Başlamak için bir seviyeye dokun →</p></div>
 <div class="stairs">${LV.map((l,i)=>{const n=L.filter(x=>x.lv===l.k).length;const p=Math.round(lvProg(l.k)*100);return `<a class="step" href="#seviye-${l.k.toLowerCase()}" style="background:${l.c};height:${40+i*15}%"><i style="height:${p}%"></i><b>${l.k}</b><span>${l.name}<br>${n} ders</span><em>%${p}</em></a>`}).join("")}</div></section>
-<section class="tools"><a class="tool" href="#sinav"><span class="ti">${ICON.dinleme}</span><span><b>Sınav yap</b><small>Seviyeni seç: okuma, dinleme veya yazma sınavı</small></span></a><a class="tool" href="#test"><span class="ti"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M15 17l3 3 6-6M15 29l3 3 6-6" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 18h6M28 30h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span><b>Test çöz</b><small>İstediğin konuları seç, karışık soru gelsin</small></span></a><a class="tool" href="#kurallar"><span class="ti"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><path d="M13 20h22M13 27h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span><b>Kolay kurallar</b><small>Tüm zamanlar, if, modal... tek sayfada formül ve örnek</small></span></a></section>
+<section class="tools">${[["sinav",ICON.dinleme,"Sınav yap","Seviyeni seç: okuma, dinleme veya yazma"],["test",ICON.test,"Test çöz","Konuları seç, karışık soru gelsin"],["kelimeler",ICON.kart,"Kelime kartları","A1'den C1'e 200 kelime, sesli"],["ielts",ICON.ielts,"IELTS General","Mektup, deneme ve konuşma pratiği"],["kurallar",ICON.kural,"Kolay kurallar","Formüller ve örnekler tek sayfada"]].map(([h,i,t,d])=>`<a class="tool" href="#${h}"><span class="ti">${i}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</section>
+${dailyHTML()}
 <section class="sec panel"><h2>B1 sınav konuların <span class="exam">sınavda çıkacak</span></h2>
 <ul class="exlist">${exams.map(x=>`<li><a href="#${x.id}"><span class="box ${S.done[x.id]?"done":""}">${S.done[x.id]?"✓":""}</span><span>${esc(x.t)} <small style="color:var(--soft)">${esc(x.tr)}</small></span></a></li>`).join("")}</ul>
 <div class="row" style="margin-top:18px"><a class="btn pri" href="#test-b1">Bu 10 konudan test çöz</a><a class="btn" href="#${(exams.find(x=>!S.done[x.id])||exams[0]).id}">Kaldığın yerden devam et</a></div></section>
-${footer()}`;bindReset()};
+${footer()}`;bindReset();bindDaily()};
 
 /* ---------- seviye sayfası ---------- */
 const levelPage=k=>{const i=LV.findIndex(l=>l.k===k);const l=LV[i];const ls=L.filter(x=>x.lv===k);const p=Math.round(lvProg(k)*100);const dn=ls.filter(x=>S.done[x.id]).length;
@@ -1342,7 +1691,7 @@ const checkFill=(root,show)=>{const qs=[...root.querySelectorAll(".q")];let ok=0
 const mcHTML=(items,pre)=>items.map(([qq,o,c,why],i)=>`<div class="mcq" data-c="${c}"><p>${i+1}. ${esc(qq)}</p><div class="opts">${o.map((t,j)=>`<button data-j="${j}" id="${pre}-${i}-${j}">${String.fromCharCode(65+j)}) ${esc(t)}</button>`).join("")}</div><div class="why" hidden><b></b> ${esc(why)}</div></div>`).join("");
 const bindMC=(root,done)=>{root.querySelectorAll(".mcq").forEach(m=>m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const c=+m.dataset.c,j=+b.dataset.j;m.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===c)x.classList.add("ok")});if(j!==c)b.classList.add("no");m.dataset.r=j===c?1:0;const w=m.querySelector(".why");w.hidden=false;w.querySelector("b").textContent=j===c?"Doğru!":"Yanlış.";done&&done()}))};
 const tableHTML=t=>`<div class="tw"><table><thead><tr>${t[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-const secHTML=s=>`<h3>${s.h}</h3>${s.p?`<p>${s.p}</p>`:""}${s.f?`<div class="formula">${s.f}</div>`:""}${s.table?tableHTML(s.table):""}${s.ex?`<ul class="exs">${s.ex.map(([e,t])=>`<li><span>${e}</span><span class="tr">${t}</span></li>`).join("")}</ul>`:""}${s.note?`<div class="tip">${s.note}</div>`:""}`;
+const secHTML=s=>`<h3>${s.h}</h3>${s.p?`<p>${s.p}</p>`:""}${s.f?`<div class="formula">${s.f}</div>`:""}${s.table?tableHTML(s.table):""}${s.ex?`<ul class="exs">${s.ex.map(([e,t])=>`<li><span class="en">${spk(e.replace(/\(.*?\)/g,""))}<span>${e}</span></span><span class="tr">${t}</span></li>`).join("")}</ul>`:""}${s.note?`<div class="tip">${s.note}</div>`:""}`;
 const words=t=>(t.trim().match(/[A-Za-zÀ-ÿ'’-]+/g)||[]).length;
 
 /* ---------- video ders ---------- */
@@ -1540,21 +1889,90 @@ const rulesIndex=()=>{app.innerHTML=`<div style="padding-top:28px"><article clas
 const rulePage=id=>{const r=rById[id];const L1=byId[r.lesson];
 let body="";
 if(r.verbs){body=`<div class="row" style="margin:16px 0"><input id="vq" class="vq" type="search" placeholder="Fiil ara: go, gitmek..." aria-label="Fiil ara"></div><div class="tw"><table id="vt"><thead><tr><th>V1 (şimdi)</th><th>V2 (geçmiş)</th><th>V3 (perfect / passive)</th><th>Türkçe</th></tr></thead><tbody>${r.verbs.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join("")}</tbody></table></div>`}
-else body=`<div class="rgrid2">${r.items.map(it=>`<div class="rule"><h3>${it.h}</h3>${it.f?`<div class="formula">${it.f}</div>`:""}${it.u?`<p class="ru">${it.u}</p>`:""}<p class="rex">${it.ex}</p>${it.tr?`<p class="rtr">${it.tr}</p>`:""}${it.neg?`<p class="rneg"><span>Olumsuz / soru:</span> ${it.neg}</p>`:""}${it.sig?`<p class="rsig"><span>İpucu kelimeler:</span> ${it.sig}</p>`:""}</div>`).join("")}</div>`;
+else body=`<div class="rgrid2">${r.items.map(it=>`<div class="rule"><h3>${it.h}</h3>${it.f?`<div class="formula">${it.f}</div>`:""}${it.u?`<p class="ru">${it.u}</p>`:""}<p class="rex">${spk(it.ex)} ${it.ex}</p>${it.tr?`<p class="rtr">${it.tr}</p>`:""}${it.neg?`<p class="rneg"><span>Olumsuz / soru:</span> ${it.neg}</p>`:""}${it.sig?`<p class="rsig"><span>İpucu kelimeler:</span> ${it.sig}</p>`:""}</div>`).join("")}</div>`;
 app.innerHTML=`<div style="padding-top:28px"><article class="page"><a class="chip" href="#kurallar">← Tüm kurallar</a><h1 style="margin-top:12px">${esc(r.t)}</h1><p class="intro">${esc(r.d)}</p>${body}
 <div class="row" style="margin-top:28px">${L1?`<a class="btn pri" href="#${L1.id}">Detaylı ders ve video: ${esc(L1.t)} →</a><a class="btn" href="#test-${L1.id}">Bu konudan test çöz</a>`:""}</div></article></div>`;
 const vq=$("vq");if(vq)vq.oninput=()=>{const v=vq.value.toLowerCase();$("vt").querySelectorAll("tbody tr").forEach(tr=>tr.hidden=v&&!tr.textContent.toLowerCase().includes(v))}};
 
+
+/* ---------- günün görevi ---------- */
+const today=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const seeded=seed=>{let x=0;for(const c of seed)x=(x*31+c.charCodeAt(0))%2147483647;return()=>(x=x*16807%2147483647)/2147483647};
+let DAILY=null;
+const dailyHTML=()=>{S.streak=S.streak||{n:0,last:""};S.daily=S.daily||{};const r=seeded(today());const pickN=(arr,n)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const fills=pickN(L.flatMap(x=>x.fill.map(f=>({d:f,t:x.t}))),3),mcs=pickN(L.flatMap(x=>x.mc.map(m=>({d:m,t:x.t}))),2);DAILY={fills,mcs};
+const done=S.daily[today()];const alive=S.streak.last===today()||S.streak.last===today(-1);const n=alive?S.streak.n:0;
+const days=[...Array(7)].map((_,i)=>today(i-6));
+return `<section class="sec panel daily"><div class="dhead"><div><h2>Günün görevi</h2><p class="dsub">Her gün 5 yeni soru. Her gün çöz, serini büyüt.</p></div><div class="streak"><b>${n}</b><span>günlük seri</span><div class="dots">${days.map(d=>`<i class="${S.daily[d]!=null?"on":""}" title="${d}"></i>`).join("")}</div></div></div>
+${done!=null?`<p class="hand dok">Bugünün görevi tamam: ${done} / 5. Yarın yeni sorular seni bekliyor!</p>`:""}
+<div id="dfill">${fillHTML(fills.map(f=>f.d),"df")}</div><div id="dmc">${mcHTML(mcs.map(m=>m.d),"dm")}</div>
+<div class="row" style="margin-top:14px"><button class="btn pri" id="dgo">Görevi bitir</button><span class="score" id="dsc" hidden></span></div></section>`};
+const bindDaily=()=>{const mc=$("dmc");if(!mc)return;bindMC(mc);$("dgo").onclick=()=>{if([...$("dfill").querySelectorAll("input")].some(i=>!i.value.trim())||[...mc.querySelectorAll(".mcq")].some(m=>m.dataset.r==null)){toast("Önce 5 sorunun hepsini cevapla");return}const [o]=checkFill($("dfill"),false);const m=[...mc.querySelectorAll(".mcq")].filter(x=>x.dataset.r==1).length;const sc=o+m;$("dsc").hidden=false;$("dsc").textContent=`${sc} / 5`;
+const t=today();if(S.daily[t]==null){S.streak=S.streak||{n:0,last:""};S.streak.n=S.streak.last===today(-1)?S.streak.n+1:(S.streak.last===t?S.streak.n:1);S.streak.last=t;toast(`Harika! Serin: ${S.streak.n} gün`)}S.daily[t]=Math.max(S.daily[t]||0,sc);save();
+const st=document.querySelector(".streak b");if(st)st.textContent=S.streak.n;document.querySelector(".dots i:last-child")?.classList.add("on")}};
+
+/* ---------- kelime kartları ---------- */
+const VKEYS=["A1","A2","B1","B2","C1"];
+const vocabIndex=()=>{S.vk=S.vk||{};app.innerHTML=`<div style="padding-top:28px"><article class="page"><h1>Kelime kartları</h1><p class="intro">Her seviyede 40 önemli kelime: Türkçe anlamı, örnek cümlesi ve sesli okunuşu ile. Kartları çevir, bildiklerini işaretle, sonra kendini test et.</p>
+<div class="vgrid">${VKEYS.map(k=>{const ws=V[k].w;const kn=ws.filter(w=>S.vk[w[0]]).length;return `<a class="vlv" href="#kelimeler-${k.toLowerCase()}" style="--c:${lvc(k)}"><b>${k}</b><span>${V[k].t}</span><div class="pbar"><i style="width:${kn/ws.length*100}%"></i></div><small>${kn} / ${ws.length} kelime öğrenildi</small></a>`}).join("")}</div></article></div>`};
+const vocabLevel=(k,mode)=>{S.vk=S.vk||{};const ws=V[k].w;let only=true;
+const shell=inner=>`<div style="padding-top:28px"><article class="page"><div class="row"><a class="chip" href="#kelimeler">← Tüm seviyeler</a><span class="tag" style="background:${lvc(k)}">${k}</span><b>${V[k].t}</b></div><div class="tabs"><button class="${mode!=="test"?"on":""}" data-m="kart">Kartlar</button><button class="${mode==="test"?"on":""}" data-m="test">Kelime testi</button><button data-m="liste" class="${mode==="liste"?"on":""}">Tüm liste</button></div>${inner}</article></div>`;
+const bindTabs=()=>app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>vocabLevel(k,b.dataset.m));
+if(mode==="liste"){app.innerHTML=shell(`<div class="tw" style="margin-top:18px"><table class="stack"><thead><tr><th>İngilizce</th><th>Türkçe</th><th>Örnek</th></tr></thead><tbody>${ws.map(w=>`<tr><td><span class="row" style="gap:6px;flex-wrap:nowrap">${spk(w[0])}<b>${esc(w[0])}</b></span></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</tbody></table></div>`);bindTabs();return}
+if(mode==="test"){const r=shuffle([...ws]).slice(0,10);const qs=r.map((w,i)=>{const rev=i%2===1;const wrong=shuffle(ws.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...wrong]);return [rev?`“${w[1]}” İngilizcede nedir?`:`“${w[0]}” ne demek?`,opts.map(o=>rev?o[0]:o[1]),opts.indexOf(w),`${w[0]} = ${w[1]}. ${w[2]}`]});
+app.innerHTML=shell(`<div id="vmc" style="margin-top:10px">${mcHTML(qs,"vq")}</div><div class="row" style="margin-top:14px"><span class="score" id="vsc" hidden></span><button class="btn pri" id="vnew">Yeni test</button></div>`);bindTabs();
+const mc=$("vmc");bindMC(mc,()=>{const all=[...mc.querySelectorAll(".mcq")];const d=all.filter(m=>m.dataset.r!=null);if(d.length===all.length){const o=d.filter(m=>m.dataset.r==1).length;$("vsc").hidden=false;$("vsc").textContent=`${o} / ${all.length}`}});$("vnew").onclick=()=>vocabLevel(k,"test");return}
+let deck=[];let i=0;
+const build=()=>{deck=shuffle(ws.filter(w=>!only||!S.vk[w[0]]));i=0};build();
+app.innerHTML=shell(`<div class="fcwrap"><div class="fcbar"><span id="fcc"></span><label class="row" style="gap:6px"><input type="checkbox" id="fco" checked> Sadece öğrenmediklerim</label></div><div class="fc" id="fc" tabindex="0" role="button" aria-label="Kartı çevir"></div><div class="row fcbtns"><button class="btn" id="fno">Tekrar et</button><button class="btn pri" id="fyes">Biliyorum ✓</button></div><p class="fchint">Karta dokun veya boşluk tuşuna bas: kart döner. Sesi dinlemek için hoparlöre bas.</p></div>`);bindTabs();
+const fc=$("fc");
+const draw=()=>{const kn=ws.filter(w=>S.vk[w[0]]).length;$("fcc").textContent=`${kn} / ${ws.length} öğrenildi`;
+if(!deck.length){fc.className="fc done";fc.innerHTML=`<div class="fcf"><b>Tebrikler!</b><span>${only?"Bu seviyedeki tüm kelimeleri öğrendin.":"Deste bitti."}</span><button class="btn pri" id="frs">Baştan başla</button></div>`;$("frs").onclick=e=>{e.stopPropagation();if(only&&kn===ws.length){ws.forEach(w=>delete S.vk[w[0]]);save()}build();draw()};return}
+const w=deck[i%deck.length];fc.className="fc";fc.innerHTML=`<div class="fcf">${spk(w[0])}<b>${esc(w[0])}</b><span>Anlamını düşün, sonra kartı çevir</span></div><div class="fcb">${spk(w[2])}<b>${esc(w[1])}</b><span>${esc(w[2])}</span></div>`};
+fc.onclick=e=>{if(e.target.closest("button"))return;fc.classList.toggle("flip")};fc.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fc.classList.toggle("flip")}};
+$("fyes").onclick=()=>{if(!deck.length)return;const w=deck[i%deck.length];S.vk[w[0]]=1;save();deck.splice(i%deck.length,1);draw()};
+$("fno").onclick=()=>{if(!deck.length)return;i++;draw()};
+$("fco").onchange=e=>{only=e.target.checked;build();draw()};draw()};
+
+/* ---------- IELTS ---------- */
+const IETABS=[["ielts","Genel bilgi"],["ielts-mektup","Writing Task 1"],["ielts-deneme","Writing Task 2"],["ielts-konusma","Speaking"]];
+const ieShell=(h,inner)=>`<div style="padding-top:28px"><article class="page"><span class="exam">IELTS General Training</span><h1 style="margin-top:10px">IELTS hazırlık</h1><nav class="tabs ietabs">${IETABS.map(([k,t])=>`<a href="#${k}" class="${h===k?"on":""}">${t}</a>`).join("")}</nav>${inner}</article></div>`;
+const writeBox=(key,task,min,time,crit,model)=>`<p class="wtask" style="margin-top:14px">${spk(task)} ${esc(task)}</p>
+<div class="wbar"><div class="timer" data-t="${time*60}">${time}:00</div><div><b>Süre: ${time} dakika · En az ${min} kelime</b><br><small style="color:var(--soft)">Sınav gibi çalışmak için süreyi başlat.</small></div><button class="btn pri tst">Süreyi başlat</button></div>
+<ul class="chk">${crit.map((c,i)=>`<li><label><input type="checkbox" data-k="${key}-${i}" ${S.wc[key+"-"+i]?"checked":""}> ${esc(c)}</label></li>`).join("")}</ul>
+<textarea data-key="${key}" data-min="${min}" lang="en" spellcheck="true" placeholder="Cevabını buraya yaz. Otomatik kaydedilir.">${esc(S.w[key]||"")}</textarea>
+<div class="row" style="margin-top:10px;justify-content:space-between"><span class="wc"></span><button class="btn pri wm">Bitirdim, örnek cevabı göster</button></div><div class="model" hidden><b>Örnek cevap:</b><br>${model}</div>`;
+const bindWriteBoxes=root=>{root.querySelectorAll("textarea[data-key]").forEach(wt=>{const box=wt.parentElement;const wc=box.querySelector(".wc");const min=+wt.dataset.min;const upd=()=>{const n=words(wt.value);wc.textContent=`${n} / ${min} kelime`;wc.style.color=n>=min?"var(--ok)":"var(--soft)"};upd();let tm;wt.addEventListener("input",()=>{upd();clearTimeout(tm);tm=setTimeout(()=>{S.w[wt.dataset.key]=wt.value;save()},400)})});
+root.querySelectorAll(".chk input[data-k]").forEach(c=>c.onchange=()=>{S.wc[c.dataset.k]=c.checked;save()});
+root.querySelectorAll(".wm").forEach(b=>b.onclick=()=>{const m=b.closest(".row").nextElementSibling;m.hidden=false});
+root.querySelectorAll(".tst").forEach(b=>b.onclick=()=>{const tim=b.parentElement.querySelector(".timer");if(b._iv){clearInterval(b._iv);b._iv=null;b.textContent="Devam et";return}b.textContent="Duraklat";let left=+tim.dataset.t;b._iv=setInterval(()=>{left--;tim.dataset.t=left;tim.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;tim.classList.toggle("low",left<120);if(left<=0){clearInterval(b._iv);b._iv=null;tim.textContent="Süre doldu";b.disabled=true;toast("Süre doldu!")}},1000);TIMERS.push(b._iv)})};
+let TIMERS=[];
+const ielts=(h,ti=0)=>{let inner="";
+if(h==="ielts"){inner=`<section class="part"><h2>Sınav formatı</h2>${tableHTML(IE.format)}</section><section class="part"><h2>Nasıl puanlanır?</h2><p>Her bölüm 0 ile 9 arasında puanlanır, genel puan bu dört puanın ortalamasıdır. Yazma ve konuşmada sınav görevlisi şu kriterlere bakar:</p>${tableHTML(IE.crit)}${tableHTML(IE.scrit)}</section><section class="part"><h2>Altın ipuçları</h2><ul class="tips">${IE.tips.map(([k,t])=>`<li><span class="tag" style="background:var(--b2)">${k}</span> ${t}</li>`).join("")}</ul></section><section class="part"><h2>Bu sitede nasıl çalışırım?</h2><div class="row"><a class="btn pri" href="#ielts-mektup">Mektup yazma (Task 1)</a><a class="btn" href="#ielts-deneme">Deneme yazma (Task 2)</a><a class="btn" href="#ielts-konusma">Konuşma pratiği</a><a class="btn" href="#sinav-b2-dinleme">B2 dinleme sınavı</a><a class="btn" href="#sinav-b2-okuma">B2 okuma sınavı</a></div></section>`}
+else if(h==="ielts-mektup"){const T=IE.t1[ti];inner=`<section class="part"><h2>Mektup türleri</h2><div class="rgrid2">${IE.letters.map(l=>`<div class="rule"><h3>${l.type}</h3><p class="ru">${l.when}</p><p><b>Başlangıç:</b> ${l.open}<br><b>Kapanış:</b> ${l.close}</p><p class="rsig"><span>Kalıplar:</span></p><ul class="phr">${l.phr.map(p=>`<li>${spk(p)} ${p}</li>`).join("")}</ul></div>`).join("")}</div><div class="tip">Mektupta soruda verilen üç maddenin her biri için ayrı paragraf yaz. Biri bile eksikse puan düşer.</div></section>
+<section class="part"><h2>Pratik görevleri</h2><div class="tabs">${IE.t1.map((t,i)=>`<button class="${i===ti?"on":""}" data-ti="${i}">${i+1}. ${esc(t.title)}</button>`).join("")}</div>${writeBox("ielts-t1-"+ti,T.task,150,20,["Doğru mektup türü (resmi / yarı resmi / samimi)","Üç maddenin hepsi ayrı paragrafta","Uygun başlangıç ve kapanış","En az 150 kelime"],T.model)}</section>`}
+else if(h==="ielts-deneme"){const T=IE.t2[ti];inner=`<section class="part"><h2>Soru tipleri</h2>${tableHTML(IE.essayTypes)}<div class="tip">Girişte soruyu kendi kelimelerinle yeniden yaz (paraphrase) ve görüşünü açıkça belirt. Her paragrafın bir ana fikri ve bir örneği olsun.</div></section>
+<section class="part"><h2>Pratik görevleri</h2><div class="tabs">${IE.t2.map((t,i)=>`<button class="${i===ti?"on":""}" data-ti="${i}">${i+1}. ${esc(t.title)}</button>`).join("")}</div>${writeBox("ielts-t2-"+ti,T.task,250,40,["Soru tipine uygun yapı","Net bir görüş (özellikle giriş ve sonuçta)","Her ana paragrafta fikir + açıklama + örnek","Bağlaçlar: however, furthermore, in conclusion","En az 250 kelime"],T.model)}</section>`}
+else{const C=IE.p2[ti];inner=`<section class="part"><h2>Part 1: Kendini tanıt (4 ila 5 dakika)</h2><p>Sınav görevlisi tanıdık konularda kısa sorular sorar. Her cevapta 2 ila 3 cümle kur: cevap, sebep, örnek.</p><div class="rgrid2">${IE.p1.map(([t,...qs])=>`<div class="rule"><h3>${t}</h3><ul class="phr">${qs.map(q=>`<li>${spk(q)} ${q}</li>`).join("")}</ul></div>`).join("")}</div></section>
+<section class="part"><h2>Part 2: Kart konusu (1 dk hazırlık + 2 dk konuşma)</h2><div class="tabs">${IE.p2.map((c,i)=>`<button class="${i===ti?"on":""}" data-ti="${i}">Kart ${i+1}</button>`).join("")}</div><div class="cue"><p class="cueq">${spk(C.cue+" You should say: "+C.points.join(", "))} <b>${C.cue}</b></p><p>You should say:</p><ul>${C.points.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+<div class="wbar"><div class="timer" id="sptim">1:00</div><div><b id="spst">Önce 1 dakika hazırlan, notlar al</b><br><small style="color:var(--soft)">Süre bitince 2 dakikalık konuşma süresi otomatik başlar. Kendini telefonla kaydetmeyi dene.</small></div><button class="btn pri" id="spgo">Hazırlığı başlat</button></div>
+<textarea id="spnote" placeholder="Hazırlık notların (anahtar kelimeler)..." style="min-height:110px"></textarea></section>
+<section class="part"><h2>Part 3: Tartışma (4 ila 5 dakika)</h2><p>Kart konusuyla ilgili daha genel ve soyut sorular gelir. Görüşünü söyle, sebebini açıkla, iki tarafı da düşün.</p><ul class="phr big">${C.p3.map(q=>`<li>${spk(q)} ${q}</li>`).join("")}</ul><div class="tip">Kullanışlı kalıplar: <i>In my opinion... / It depends on... / On the one hand... on the other hand... / That's an interesting question. I think...</i></div></section>`}
+app.innerHTML=ieShell(h,inner);bindWriteBoxes(app);
+app.querySelectorAll(".part .tabs button").forEach(b=>b.onclick=()=>{ielts(h,+b.dataset.ti)});
+const go=$("spgo");if(go){let phase=0,left=60,iv=null;const tim=$("sptim"),st=$("spst");const tick=()=>{left--;tim.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;if(left<=0){clearInterval(iv);if(phase===1){phase=2;left=120;st.textContent="Konuş! 2 dakika";tim.textContent="2:00";toast("Konuşma zamanı!");iv=setInterval(tick,1000);TIMERS.push(iv)}else{st.textContent="Süre bitti. Part 3 sorularına geç.";go.disabled=false;go.textContent="Tekrar başlat";phase=0}}};
+go.onclick=()=>{clearInterval(iv);phase=1;left=60;tim.textContent="1:00";st.textContent="Hazırlan: notlar al";go.textContent="Yeniden başlat";iv=setInterval(tick,1000);TIMERS.push(iv)}}};
+
 /* ---------- yazılarım ---------- */
 const writings=()=>{
 const ws=Object.entries(S.w).filter(([k,v])=>v&&v.trim());
-const title=k=>{if(byId[k])return [byId[k].lv,byId[k].t,"#"+k];const m=k.match(/^exam-(\w\d)-(\d)$/);if(m){const t=WX.filter(w=>w.lv===m[1])[+m[2]];return [m[1],"Yazma sınavı: "+t.title,`#sinav-${m[1].toLowerCase()}-yazma`]}return ["","",""]};
+const title=k=>{if(byId[k])return [byId[k].lv,byId[k].t,"#"+k];let q=k.match(/^ielts-t(1|2)-(\d)$/);if(q){const t=(q[1]==="1"?IE.t1:IE.t2)[+q[2]];return ["IELTS",`Writing Task ${q[1]}: ${t.title}`,q[1]==="1"?"#ielts-mektup":"#ielts-deneme"]}const m=k.match(/^exam-(\w\d)-(\d)$/);if(m){const t=WX.filter(w=>w.lv===m[1])[+m[2]];return [m[1],"Yazma sınavı: "+t.title,`#sinav-${m[1].toLowerCase()}-yazma`]}return ["","",""]};
 app.innerHTML=`<div style="padding-top:28px"><article class="page"><h1>Yazılarım</h1><p class="intro">Yazma ödevlerinde ve yazma sınavlarında yazdığın tüm metinler burada.</p>
-${ws.length?ws.map(([k,v])=>{const [lv,t,h]=title(k);return `<section class="part"><h2 style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag" style="background:${lv?lvc(lv):"var(--soft)"}">${lv}</span><a href="${h}" style="color:inherit">${esc(t)}</a></h2><p style="color:var(--soft)">${words(v)} kelime</p><div style="white-space:pre-wrap">${esc(v)}</div></section>`}).join(""):`<p class="hand" style="font-size:22px;color:var(--red);margin-top:24px">Henüz yazı yok. Bir dersin sonundaki yazma ödeviyle ya da yazma sınavıyla başla!</p><a class="btn pri" href="#sinav">Yazma sınavına git</a>`}</article></div>`};
+${ws.length?ws.map(([k,v])=>{const [lv,t,h]=title(k);return `<section class="part"><h2 style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag" style="background:${LV.find(x=>x.k===lv)?lvc(lv):"var(--b2)"}">${lv}</span><a href="${h}" style="color:inherit">${esc(t)}</a></h2><p style="color:var(--soft)">${words(v)} kelime</p><div style="white-space:pre-wrap">${esc(v)}</div></section>`}).join(""):`<p class="hand" style="font-size:22px;color:var(--red);margin-top:24px">Henüz yazı yok. Bir dersin sonundaki yazma ödeviyle ya da yazma sınavıyla başla!</p><a class="btn pri" href="#sinav">Yazma sınavına git</a>`}</article></div>`};
 
 /* ---------- yönlendirme ---------- */
 const route=()=>{const h=location.hash.slice(1);drawNav(h);
-if(VP&&VP.halt)VP.halt();stopSpeech();stopListen();if(TIMER){clearInterval(TIMER);TIMER=null}
+if(VP&&VP.halt)VP.halt();stopSpeech();stopListen();if(TIMER){clearInterval(TIMER);TIMER=null}TIMERS.forEach(clearInterval);TIMERS=[];
 let m;
 if(byId[h])lesson(h);
 else if(h==="sinav")examPick(null,null);
@@ -1564,6 +1982,9 @@ else if(m=h.match(/^sinav-(a1|a2|b1|b2|c1)-(okuma|dinleme|yazma)$/))exam(m[1].to
 else if(h==="test")testPick();
 else if(m=h.match(/^test-(.+)$/))testPick(m[1]);
 else if(h==="kurallar")rulesIndex();
+else if(h==="kelimeler")vocabIndex();
+else if(m=h.match(/^kelimeler-(a1|a2|b1|b2|c1)$/))vocabLevel(m[1].toUpperCase(),"kart");
+else if(h==="ielts"||h==="ielts-mektup"||h==="ielts-deneme"||h==="ielts-konusma")ielts(h);
 else if(rById[h])rulePage(h);
 else if(h==="yazilarim")writings();
 else home();
