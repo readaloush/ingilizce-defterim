@@ -2270,7 +2270,7 @@ res.addEventListener("click",()=>{res.style.display="none";q.value=""});
 document.addEventListener("click",e=>{if(!e.target.closest(".srch"))res.style.display="none"});
 
 const footer=()=>`<footer class="foot"><div class="credit"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="var(--hl)" stroke="var(--ink)" stroke-width="2.5"/><text x="23" y="29" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="16" fill="var(--hlt)">RA</text></svg><div><b>Bu siteyi Read Aloush hazırladı.</b><br><span>Diğer projelerini görmek için kişisel sitesine göz at.</span></div><a class="btn pri" href="https://readaloush.com" target="_blank" rel="noopener">readaloush.com'u ziyaret et ↗</a></div>
-<div class="row" style="justify-content:space-between;width:100%"><span>İlerlemen sadece bu tarayıcıda tutulur. Arkadaşlarınla paylaştığında herkes kendi ilerlemesini görür.</span><button class="btn" id="reset">İlerlemeyi sıfırla</button></div></footer>`;
+<div class="row" style="justify-content:space-between;width:100%"><span>İlerlemen sadece bu tarayıcıda tutulur.</span><button class="btn" id="reset">İlerlemeyi sıfırla</button></div></footer>`;
 const bindReset=()=>{const b=$("reset");if(!b)return;b.onclick=()=>{if(b.dataset.c){S={done:{},fill:{},mc:{},w:{},wc:{},ex:{}};save();route();toast("İlerleme sıfırlandı")}else{b.dataset.c=1;b.textContent="Emin misin? Tekrar bas";setTimeout(()=>{b.textContent="İlerlemeyi sıfırla";delete b.dataset.c},3000)}}};
 
 /* ---------- ana sayfa ---------- */
