@@ -9,13 +9,15 @@ A1'den C1'e kadar Türkçe açıklamalı, ücretsiz İngilizce öğrenme sitesi.
 - **36 ders (A1, A2, B1, B2, C1):** Türkçe konu anlatımı, tablolar, İngilizce ve Türkçe örnek cümleler
 - **Video ders:** her konu sesli ve adım adım anlatılır, altyazılıdır
 - **Alıştırmalar:** boşluk doldurma, çoktan seçmeli ve yazma ödevi
-- **Sınav yap:** seviye seç, sonra okuma, dinleme veya yazma sınavı. Okuma ve dinlemede her cevaptan sonra metinden kanıt gösterilir
+- **Sınav yap:** seviye seç, sonra okuma, dinleme veya yazma sınavı. Her seviyede 5 okuma ve 5 dinleme metni. Her cevaptan sonra metinden kanıt gösterilir
 - **Test:** istediğin konuları seç, karışık sorularla kendini dene, eksik konularını gör
 - **Kolay kurallar:** tüm zamanlar, if cümleleri, modal, passive, reported speech ve daha fazlası tek sayfada; 45 düzensiz fiil tablosu. Hepsi PDF olarak indirilebilir (pdf klasörü)
 - **Kelime kartları:** A1'den C1'e 200 kelime, sesli okunuş, kart çevirme ve kelime testi
 - **IELTS General:** sınav formatı, mektup ve deneme pratiği (süreli), konuşma Part 1, 2, 3
 - **Günün görevi:** her gün 5 soru ve günlük seri takibi
-- **Oyunlar:** kelime yarışı, cümle kur, eşleştir, harf bulmaca, dinle ve yaz. XP, seviye ve rekorlar
+- **Oyunlar:** kelime yarışı, cümle kur, eşleştir, harf bulmaca, dinle ve yaz, telaffuz (mikrofonla). XP, seviye ve rekorlar
+- **Ödev linki:** hoca konuları seçer, link oluşturur. Herkes aynı soruları çözer, sonucunu WhatsApp ile gönderir
+- **Uygulama olarak kurulum:** telefonun ana ekranına eklenir, internetsiz de açılır
 - **Sesli dinleme:** her İngilizce örnek cümlenin yanındaki hoparlöre basarak dinle
 - **Açık ve koyu mod**
 - İlerleme ve yazılar tarayıcıda saklanır, hesap gerekmez
