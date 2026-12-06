@@ -1400,7 +1400,7 @@ ${videoHTML(x)}
 <section class="part" id="p-w"><h2>Alıştırma 3: Yazma ödevi</h2><p class="wtask">${esc(W.task)}</p><p style="color:var(--soft);margin-top:4px">En az ${W.min} kelime. Yazarken bunları kullanmaya çalış:</p>
 <ul class="chk">${W.check.map((c,i)=>`<li><label><input type="checkbox" id="wk-${i}" ${(S.wc[id+"-"+i])?"checked":""}> ${esc(c)}</label></li>`).join("")}</ul>
 <textarea id="wt" placeholder="Buraya İngilizce yaz... Yazın otomatik kaydedilir." spellcheck="true" lang="en">${esc(draft)}</textarea>
-<div class="row" style="margin-top:10px;justify-content:space-between"><span class="wc" id="wc"></span><span class="row"><button class="btn" id="wm">Örnek cevabı göster</button><button class="btn pri" id="wcp">Düzeltme için kopyala</button></span></div>
+<div class="row" style="margin-top:10px;justify-content:space-between"><span class="wc" id="wc"></span><span class="row"><button class="btn pri" id="wm">Örnek cevabı göster</button></span></div>
 <div class="model" id="wmod" hidden><b>Örnek cevap:</b><br>${W.model}</div></section>
 <div class="row" style="margin-top:30px"><button class="btn ${S.done[id]?"":"pri"}" id="dn">${S.done[id]?"Tamamlandı ✓ (geri al)":"Bu dersi tamamladım"}</button><a class="btn" href="#test-${id}">Sadece bu konudan test</a></div>
 <nav class="pager">${prev?`<a class="btn" href="#${prev.id}">← ${esc(prev.t)}</a>`:"<span></span>"}${next?`<a class="btn" href="#${next.id}">${esc(next.t)} →</a>`:""}</nav></article></div>`;
@@ -1420,10 +1420,8 @@ const upd=()=>{const n=words(wt.value);wc.textContent=`${n} / ${W.min} kelime`;w
 let tm;wt.addEventListener("input",()=>{upd();clearTimeout(tm);tm=setTimeout(()=>{S.w[id]=wt.value;S.wc[id]=words(wt.value)>=W.min;save()},400)});
 W.check.forEach((c,i)=>$("wk-"+i).onchange=e=>{S.wc[id+"-"+i]=e.target.checked;save()});
 $("wm").onclick=e=>{const m=$("wmod");m.hidden=!m.hidden;e.currentTarget.textContent=m.hidden?"Örnek cevabı göster":"Örnek cevabı gizle"};
-$("wcp").onclick=()=>copyText(`Lütfen bu İngilizce yazımı ${x.lv} seviyesine göre düzelt, hatalarımı Türkçe açıkla ve 10 üzerinden puan ver.\nKonu: ${x.t}\nÖdev: ${W.task}\n\n${wt.value}`);
 $("dn").onclick=()=>{S.done[id]=!S.done[id];save();lesson(id);toast(S.done[id]?"Ders tamamlandı":"Geri alındı")};
 };
-const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast("Kopyalandı. Claude'a yapıştırabilirsin.")).catch(()=>toast("Kopyalanamadı, metni elle seç."))}catch(e){toast("Kopyalanamadı, metni elle seç.")}};
 
 /* ---------- konu testi ---------- */
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -1524,7 +1522,7 @@ app.innerHTML=`<div style="padding-top:28px"><article class="page"><div class="r
 <div class="wbar"><div class="timer" id="tim">${T.time}:00</div><div><b>Süre: ${T.time} dakika · En az ${T.min} kelime</b><br><small style="color:var(--soft)">Sınav gibi çalışmak için süreyi başlat.</small></div><button class="btn pri" id="tst">Süreyi başlat</button></div>
 <h3 style="margin-top:20px">Değerlendirme kriterleri</h3><ul class="chk">${T.crit.map((c,i)=>`<li><label><input type="checkbox" id="xk-${i}" ${S.wc[key+"-"+i]?"checked":""}> ${esc(c)}</label></li>`).join("")}</ul>
 <textarea id="wt" lang="en" spellcheck="true" placeholder="Cevabını buraya yaz. Otomatik kaydedilir.">${esc(S.w[key]||"")}</textarea>
-<div class="row" style="margin-top:10px;justify-content:space-between"><span class="wc" id="wc"></span><span class="row"><button class="btn" id="wm">Bitirdim, örnek cevabı göster</button><button class="btn pri" id="wcp">Puanlatmak için kopyala</button></span></div>
+<div class="row" style="margin-top:10px;justify-content:space-between"><span class="wc" id="wc"></span><span class="row"><button class="btn pri" id="wm">Bitirdim, örnek cevabı göster</button></span></div>
 <div class="model" id="wmod" hidden><b>Örnek cevap (${lv}):</b><br>${T.model}</div></article></div>`;
 app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>examWrite(lv,+b.dataset.ti));
 const wt=$("wt"),wc=$("wc");const upd=()=>{const n=words(wt.value);wc.textContent=`${n} / ${T.min} kelime`;wc.style.color=n>=T.min?"var(--ok)":"var(--soft)"};upd();
@@ -1533,7 +1531,6 @@ T.crit.forEach((c,i)=>$("xk-"+i).onchange=e=>{S.wc[key+"-"+i]=e.target.checked;s
 let left=T.time*60,iv=null;const tim=$("tim");
 $("tst").onclick=e=>{const b=e.currentTarget;if(iv){clearInterval(iv);iv=null;b.textContent="Devam et";return}b.textContent="Duraklat";iv=setInterval(()=>{left--;tim.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;tim.classList.toggle("low",left<120);if(left<=0){clearInterval(iv);iv=null;tim.textContent="Süre doldu";b.textContent="Bitti";b.disabled=true;toast("Süre doldu!")}},1000);TIMER=iv};
 $("wm").onclick=()=>{$("wmod").hidden=false;$("wmod").scrollIntoView({behavior:"smooth",block:"nearest"})};
-$("wcp").onclick=()=>copyText(`Lütfen bu İngilizce yazımı ${lv} seviyesine göre puanla (IELTS kriterlerine benzer şekilde), hatalarımı Türkçe açıkla ve daha iyi bir versiyon öner.\nGörev: ${T.task}\nKriterler: ${T.crit.join("; ")}\n\n${wt.value}`);
 };
 let TIMER=null;
 
