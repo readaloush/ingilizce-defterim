@@ -44,7 +44,7 @@ mark{background:linear-gradient(transparent 35%,var(--hls) 35%,var(--hls) 90%,tr
 .nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px;border:2px solid transparent;min-height:40px;display:inline-flex;align-items:center}
 .nav a:hover{border-color:var(--line)}
 .nav a.on{background:var(--ink);color:var(--bg)}
-.thm{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--card);font-weight:700;font-size:14px}
+.thm{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--card);font-weight:700;font-size:14px}
 .thm:hover{background:var(--grid)}
 .thm .moon{display:none}
 .isdark .thm .sun{display:none}
@@ -55,13 +55,28 @@ mark{background:linear-gradient(transparent 35%,var(--hls) 35%,var(--hls) 90%,tr
 .res a{display:block;padding:10px 12px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);font-size:15px}
 .res a:hover{background:var(--grid)}
 .res small{color:var(--soft)}
-@media(max-width:700px){.top{position:static}.srch{max-width:none;order:3;flex-basis:100%}.nav{margin-left:0;width:100%}.nav a{padding:6px 10px}.side{top:12px}}
+.mbtn{display:none;align-items:center;gap:6px;min-height:42px;padding:6px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}
+.mbtn .m2{display:none}
+.top.open .mbtn .m1{display:none}
+.top.open .mbtn .m2{display:inline}
+.navlv{display:none}
+@media(max-width:760px){.topin{gap:8px;padding:8px 12px}.logo{font-size:16px;gap:7px}.logo svg{width:28px;height:34px}.by{margin-left:35px;font-size:12px}.thm,.mbtn{padding:6px 9px}.brand{margin-right:auto}.mbtn{display:inline-flex}.thm .thl{display:none}.srch,.nav,.navlv{display:none}
+.top.open .srch{display:block;order:5;flex-basis:100%;max-width:none}
+.top.open .nav{display:grid;grid-template-columns:1fr 1fr;order:6;flex-basis:100%;margin:0;gap:6px}
+.top.open .nav a{border-color:var(--line);justify-content:center}
+.top.open .navlv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;order:7;flex-basis:100%;padding-bottom:6px}
+.navlv a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;background:var(--c);border-radius:8px;padding:8px 2px;font-weight:800;font-size:17px;line-height:1.1}
+.navlv a small{font-size:11px;font-weight:500;opacity:.9}
+.navlv a.on{outline:3px solid var(--hl);outline-offset:1px}
+.side{top:12px}}
 </style>
 <header class="top"><div class="topin">
-<div class="brand"><a class="logo" href="#"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="3" y="2" width="28" height="36" rx="3" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><path d="M10 2v36" stroke="var(--red)" stroke-width="2"/><path d="M14 12h12M14 18h12M14 24h8" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/><rect x="13" y="22" width="11" height="5" fill="var(--hl)" opacity=".8"/></svg>İngilizce Defterim</a><a class="by" href="https://readaloush.com" target="_blank" rel="noopener">Yapan: <b>Read Aloush</b> ↗</a></div>
+<div class="brand"><a class="logo" href="#"><svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="5" y="2" width="27" height="36" rx="4" fill="var(--hl)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="5" cy="10" r="2.6" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><circle cx="5" cy="20" r="2.6" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><circle cx="5" cy="30" r="2.6" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="19.5" y="25" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="13" fill="#18235a">Aa</text></svg>İngilizce Defterim</a><a class="by" href="https://readaloush.com" target="_blank" rel="noopener">Yapan: <b>Read Aloush</b> ↗</a></div>
 <div class="srch"><input id="q" type="search" placeholder="Konu ara: passive, if, modal..." autocomplete="off" aria-label="Konu ara"><div class="res" id="res"></div></div>
 <nav class="nav" id="nav"></nav>
+<div class="navlv" id="navlv"></div>
 <button class="thm" id="thm" aria-label="Açık veya koyu mod"><svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="var(--hl)" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="var(--hl)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="thl"></span></button>
+<button class="mbtn" id="mbtn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="m1" d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path class="m2" d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Menü</span></button>
 </div></header>
 <style>
 main{max-width:1240px;margin:auto;padding:0 max(16px,3vw) 64px}
@@ -290,6 +305,36 @@ textarea{width:100%;min-height:220px;border:2px solid var(--ink);border-radius:1
 .rtr{font-family:Kalam,cursive;color:var(--red);font-size:18px!important;margin-top:0!important}
 .rneg span,.rsig span{font-weight:700;color:var(--soft)}
 .vq{min-height:46px;width:min(100%,360px);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;background:var(--card);font-size:16px}
+</style>
+<style>
+.pick-hint{font-weight:700;color:var(--ink)!important;margin-top:18px!important}
+.lvtabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:24px}
+.lvtabs a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--c);border:3px solid var(--c);border-radius:10px;padding:8px 4px;font-weight:800;font-size:22px;line-height:1.1;background:var(--card)}
+.lvtabs a small{font-size:12px;font-weight:500;color:var(--soft)}
+.lvtabs a.on{background:var(--c);color:#fff}
+.lvtabs a.on small{color:#fff}
+.lvhead{margin-top:18px;background:var(--c);color:#fff;border-radius:14px;padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18)}
+.lvbig{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:.9;letter-spacing:-.03em}
+.lvhead h1{font-size:clamp(28px,3.6vw,40px);margin-top:6px;color:#fff}
+.lvhead p{font-size:17px;opacity:.95;margin:10px 0 0;max-width:36em}
+.lvstat{background:rgba(255,255,255,.14);border-radius:12px;padding:16px}
+.lvstat b{font-size:40px;line-height:1;display:block}
+.lvstat span{opacity:.9}
+.pbar.big{height:12px;margin:10px 0 14px;background:rgba(255,255,255,.25)}
+.pbar.big i{background:var(--hl)}
+.lvstat .btn{background:#fff;color:#18235a;border-color:#fff}
+.sidelv{color:inherit;text-decoration:none;padding:0!important;min-height:0!important;display:inline!important}
+.sidelv:hover{text-decoration:underline}
+.vset{font-size:13px;font-weight:700;padding:0 10px}
+.vvoice{background:#18235a;color:#fff;padding:12px 14px 4px;border-radius:0 0 12px 12px;margin-top:-6px;display:flex;flex-wrap:wrap;gap:10px 18px}
+.vvoice[hidden]{display:none}
+.vvoice label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;flex:1 1 220px}
+.vvoice select,.lvo select{min-height:42px;border-radius:8px;border:2px solid #fff;padding:0 8px;font-size:15px;background:#fff;color:#18235a}
+.vvoice p{flex-basis:100%;font-size:13px;opacity:.9;margin:4px 0 8px}
+.lvo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;flex-basis:100%}
+.lvo select{border-color:var(--ink);flex:1;max-width:340px}
+@media(max-width:760px){.lvhead{grid-template-columns:1fr}.lvtabs a{font-size:18px}.lvtabs a small{font-size:10px}}
+@media(max-width:600px){.step em{display:none}.step span{font-size:11px}}
 </style>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -1189,11 +1234,11 @@ R.push({id:"kural-irregular",t:"Düzensiz fiiller",d:"En çok kullanılan 45 dü
 <script>
 {
 const LV=[
-{k:"A1",name:"Başlangıç",c:"var(--a1)"},
-{k:"A2",name:"Temel",c:"var(--a2)"},
-{k:"B1",name:"Orta",c:"var(--b1)"},
-{k:"B2",name:"Orta üstü",c:"var(--b2)"},
-{k:"C1",name:"İleri",c:"var(--c1)"}];
+{k:"A1",name:"Başlangıç",c:"var(--a1)",d:"Temel kelimeler, kendini tanıtma, basit cümleler ve günlük ifadeler."},
+{k:"A2",name:"Temel",c:"var(--a2)",d:"Günlük konuşmalar, geçmiş ve gelecek zaman, karşılaştırmalar."},
+{k:"B1",name:"Orta",c:"var(--b1)",d:"İşte ve okulda bağımsız iletişim: tüm zamanlar, koşul cümleleri, edilgen yapı, dolaylı anlatım."},
+{k:"B2",name:"Orta üstü",c:"var(--b2)",d:"Akıcı ve detaylı anlatım, görüş bildirme, tartışma ve rapor yazma."},
+{k:"C1",name:"İleri",c:"var(--c1)",d:"Akademik ve profesyonel İngilizce: ileri yapılar, vurgu ve resmi üslup."}];
 const SK={okuma:{t:"Okuma",d:"Metni oku, soruları cevapla. Her cevaptan sonra metindeki kanıtı gör."},dinleme:{t:"Dinleme",d:"Metni dinle, soruları cevapla. Cevaptan sonra duyduğun kısım kanıt olarak gelir."},yazma:{t:"Yazma",d:"Süre tut, metnini yaz, kriterlere göre kontrol et ve örnek cevapla karşılaştır."}};
 const ICON={okuma:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M6 10c7-2 13-1 18 3v26c-5-4-11-5-18-3z" fill="var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 10c-7-2-13-1-18 3v26c5-4 11-5 18-3z" fill="var(--hl)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 18h8M11 23h8M11 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 dinleme:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M9 28v-4a15 15 0 0 1 30 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="6" y="26" width="9" height="14" rx="3" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><rect x="33" y="26" width="9" height="14" rx="3" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/></svg>',
@@ -1222,19 +1267,29 @@ drawTheme();
 
 /* ---------- ses (konuşma) ---------- */
 const SY=window.speechSynthesis||null;
-let VO={en:null,tr:null};
+let VO={en:null,tr:null};let VLIST={en:[],tr:[]};
+const VKEY="ingdefter-voice";let VPREF={};try{VPREF=JSON.parse(localStorage.getItem(VKEY)||"{}")}catch(e){}
+/* en doğal sesi seç: Natural / Neural / Online / Google / Premium sesler daha insan gibi */
+const vscore=v=>{const n=v.name;let s=0;if(/natural|neural/i.test(n))s+=20;if(/online/i.test(n))s+=8;if(/google/i.test(n))s+=7;if(/premium|enhanced|siri/i.test(n))s+=7;if(/female|zira|emel|yelda|aria|jenny|sonia|libby/i.test(n))s+=1;if(/espeak|compact/i.test(n))s-=20;if(v.localService===false)s+=2;return s};
 const pickVoices=()=>{if(!SY)return;let vs=[];try{vs=SY.getVoices()}catch(e){}
-const en=vs.filter(v=>/^en/i.test(v.lang));VO.en=en.find(v=>/GB/i.test(v.lang))||en.find(v=>/US/i.test(v.lang))||en[0]||null;
-VO.tr=vs.find(v=>/^tr/i.test(v.lang))||null};
-pickVoices();if(SY)try{SY.onvoiceschanged=pickVoices}catch(e){}
+["en","tr"].forEach(k=>{const re=k==="en"?/^en/i:/^tr/i;const l=vs.filter(v=>re.test(v.lang)).sort((a,b)=>vscore(b)-vscore(a)||(k==="en"?(/GB/i.test(b.lang)-/GB/i.test(a.lang)):0));VLIST[k]=l;VO[k]=l.find(v=>v.name===VPREF[k])||l[0]||null});
+document.querySelectorAll("[data-vsel]").forEach(fillVsel)};
+const fillVsel=sel=>{const k=sel.dataset.vsel;const l=VLIST[k];sel.innerHTML=l.length?l.map(v=>`<option value="${esc(v.name)}" ${VO[k]&&VO[k].name===v.name?"selected":""}>${esc(v.name.replace(/Microsoft |Google /,"").slice(0,40))}</option>`).join(""):`<option>${k==="tr"?"Türkçe ses yok":"İngilizce ses yok"}</option>`;sel.disabled=!l.length;
+sel.onchange=()=>{VO[k]=l.find(v=>v.name===sel.value)||VO[k];VPREF[k]=sel.value;try{localStorage.setItem(VKEY,JSON.stringify(VPREF))}catch(e){}stopSpeech();sayPart(k==="tr"?"Merhaba, bu ses nasıl?":"Hello, how does this voice sound?",k,1,false,()=>{})}};
+setTimeout(pickVoices,0);if(SY)try{SY.onvoiceschanged=pickVoices}catch(e){}
 const stopSpeech=()=>{if(SY)try{SY.cancel()}catch(e){}};
+/* formül ve kısaltmaları doğal okunur hale getir */
+const speechify=(t,l)=>{t=t.replace(/\(.*?\)/g," ").replace(/…|\.\.\./g," ");
+if(l==="tr")t=t.replace(/\bV1\b/g,"fiilin yalın hali").replace(/\bV2\b/g,"fiilin geçmiş hali").replace(/\bV3\b/g,"fiilin üçüncü hali").replace(/V-ing/g,"fiil artı ing").replace(/\s\+\s?/g," artı ").replace(/\s\/\s/g," veya ").replace(/=/g," eşittir ").replace(/❌|✅/g,"");
+else t=t.replace(/\s\/\s/g," or ");
+return t.replace(/\s+/g," ").trim()};
 /* bir parçayı söyle, bitince cb; ses yoksa süre bekle */
-const sayPart=(text,lang,rate,mute,cb)=>{const v=lang==="tr"?VO.tr:VO.en;const words=text.split(" ").length;
-if(!SY||mute||!v){const ms=Math.max(1800,words*(lang==="tr"?420:380)/rate);const t=setTimeout(cb,ms);return()=>clearTimeout(t)}
-let done=false;const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=rate;
+const sayPart=(text,lang,rate,mute,cb)=>{const v=VO[lang];text=speechify(text,lang);const words=text.split(" ").length;
+if(!SY||mute||!v||!text){const ms=Math.max(1800,words*(lang==="tr"?420:380)/rate);const t=setTimeout(cb,ms);return()=>clearTimeout(t)}
+let done=false;const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=rate*(lang==="tr"?.95:.92);u.pitch=1;
 const fin=()=>{if(!done){done=true;cb()}};u.onend=fin;u.onerror=fin;
 try{SY.speak(u)}catch(e){fin()}
-const guard=setTimeout(fin,Math.max(8000,words*900/rate));
+const guard=setTimeout(fin,Math.max(9000,words*1000/rate));
 return()=>{done=true;clearTimeout(guard);stopSpeech()}};
 const splitSent=t=>t.match(/[^.!?]+[.!?]*/g)?.map(s=>s.trim()).filter(Boolean)||[t];
 
@@ -1249,7 +1304,8 @@ const lvProg=k=>{const ls=L.filter(x=>x.lv===k);return ls.length?ls.reduce((a,x)
 /* ---------- üst menü ve arama ---------- */
 const nav=$("nav");
 const NAV=[["","Ana sayfa"],["sinav","Sınav yap"],["test","Test"],["kurallar","Kolay kurallar"],["yazilarim","Yazılarım"]];
-const drawNav=r=>{const sec=r.startsWith("sinav")?"sinav":r.startsWith("test")?"test":r.startsWith("kural")?"kurallar":r;nav.innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${sec===h?"on":""}">${t}</a>`).join("")};
+const drawNav=r=>{document.querySelector(".top").classList.remove("open");$("mbtn").setAttribute("aria-expanded","false");$("navlv").innerHTML=LV.map(l=>`<a href="#seviye-${l.k.toLowerCase()}" style="--c:${l.c}" class="${r==="seviye-"+l.k.toLowerCase()?"on":""}">${l.k} <small>${l.name}</small></a>`).join("");const sec=r.startsWith("sinav")?"sinav":r.startsWith("test")?"test":r.startsWith("kural")?"kurallar":r;nav.innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${sec===h?"on":""}">${t}</a>`).join("")};
+$("mbtn").onclick=()=>{const t=document.querySelector(".top");const o=t.classList.toggle("open");$("mbtn").setAttribute("aria-expanded",o)};
 const q=$("q"),res=$("res");
 q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();if(!v){res.style.display="none";return}
 const hits=[...L.filter(x=>(x.t+" "+x.tr+" "+x.lv).toLowerCase().includes(v)).map(x=>`<a href="#${x.id}">${esc(x.t)} <small>${x.lv} · ${esc(x.tr)}</small></a>`),...R.filter(r=>(r.t+" "+r.d).toLowerCase().includes(v)).map(r=>`<a href="#${r.id}">${esc(r.t)} <small>Kolay kural</small></a>`)].slice(0,9);
@@ -1265,14 +1321,20 @@ const bindReset=()=>{const b=$("reset");if(!b)return;b.onclick=()=>{if(b.dataset
 const card=x=>{const p=Math.round(prog(x.id)*100);return `<a class="card" href="#${x.id}"><span class="row"><span class="tag" style="background:${lvc(x.lv)}">${x.lv}</span>${x.exam?'<span class="exam">B1 sınavı</span>':""}</span><strong>${esc(x.t)}</strong><small>${esc(x.tr)}</small><span class="meta"><span class="pbar"><i style="width:${p}%"></i></span>${S.done[x.id]?"Bitti ✓":p+"%"}</span></a>`};
 const home=()=>{
 const exams=L.filter(x=>x.exam);const doneN=exams.filter(x=>S.done[x.id]).length;
-app.innerHTML=`<section class="hero"><div><h1>A1'den C1'e İngilizce, tek defterde</h1><p>Videolu konu anlatımı, alıştırmalar, okuma, dinleme ve yazma sınavları, konu testleri ve kolay kurallar. Hepsi Türkçe açıklamalı.</p><span class="note hand">B1 sınavına kadar: ${doneN} / ${exams.length} konu tamam</span></div>
+app.innerHTML=`<section class="hero"><div><h1>A1'den C1'e İngilizce, tek defterde</h1><p>Videolu konu anlatımı, alıştırmalar, okuma, dinleme ve yazma sınavları, konu testleri ve kolay kurallar. Hepsi Türkçe açıklamalı.</p><span class="note hand">B1 sınavına kadar: ${doneN} / ${exams.length} konu tamam</span><p class="pick-hint">Başlamak için bir seviyeye dokun →</p></div>
 <div class="stairs">${LV.map((l,i)=>{const n=L.filter(x=>x.lv===l.k).length;const p=Math.round(lvProg(l.k)*100);return `<a class="step" href="#seviye-${l.k.toLowerCase()}" style="background:${l.c};height:${40+i*15}%"><i style="height:${p}%"></i><b>${l.k}</b><span>${l.name}<br>${n} ders</span><em>%${p}</em></a>`}).join("")}</div></section>
 <section class="tools"><a class="tool" href="#sinav"><span class="ti">${ICON.dinleme}</span><span><b>Sınav yap</b><small>Seviyeni seç: okuma, dinleme veya yazma sınavı</small></span></a><a class="tool" href="#test"><span class="ti"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M15 17l3 3 6-6M15 29l3 3 6-6" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 18h6M28 30h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span><b>Test çöz</b><small>İstediğin konuları seç, karışık soru gelsin</small></span></a><a class="tool" href="#kurallar"><span class="ti"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><path d="M13 20h22M13 27h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span><b>Kolay kurallar</b><small>Tüm zamanlar, if, modal... tek sayfada formül ve örnek</small></span></a></section>
 <section class="sec panel"><h2>B1 sınav konuların <span class="exam">sınavda çıkacak</span></h2>
 <ul class="exlist">${exams.map(x=>`<li><a href="#${x.id}"><span class="box ${S.done[x.id]?"done":""}">${S.done[x.id]?"✓":""}</span><span>${esc(x.t)} <small style="color:var(--soft)">${esc(x.tr)}</small></span></a></li>`).join("")}</ul>
 <div class="row" style="margin-top:18px"><a class="btn pri" href="#test-b1">Bu 10 konudan test çöz</a><a class="btn" href="#${(exams.find(x=>!S.done[x.id])||exams[0]).id}">Kaldığın yerden devam et</a></div></section>
-${LV.map(l=>`<section class="sec" id="seviye-${l.k.toLowerCase()}"><h2><span class="tag" style="background:${l.c};font-size:18px;padding:4px 12px">${l.k}</span>${l.name} seviye</h2><div class="cards">${L.filter(x=>x.lv===l.k).map(card).join("")}</div></section>`).join("")}
 ${footer()}`;bindReset()};
+
+/* ---------- seviye sayfası ---------- */
+const levelPage=k=>{const i=LV.findIndex(l=>l.k===k);const l=LV[i];const ls=L.filter(x=>x.lv===k);const p=Math.round(lvProg(k)*100);const dn=ls.filter(x=>S.done[x.id]).length;
+app.innerHTML=`<nav class="lvtabs" aria-label="Seviyeler">${LV.map(m=>`<a href="#seviye-${m.k.toLowerCase()}" class="${m.k===k?"on":""}" style="--c:${m.c}">${m.k}<small>${m.name}</small></a>`).join("")}</nav>
+<section class="lvhead" style="--c:${l.c}"><div><span class="lvbig">${k}</span><h1>${l.name} seviye</h1><p>${l.d}</p></div><div class="lvstat"><b>%${p}</b><span>${dn} / ${ls.length} ders tamamlandı</span><div class="pbar big"><i style="width:${p}%"></i></div><div class="row"><a class="btn" href="#sinav-${k.toLowerCase()}">${k} sınavı yap</a><a class="btn" href="#test-lv-${k.toLowerCase()}">${k} konularından test</a></div></div></section>
+<section class="sec"><h2>${k} dersleri</h2><div class="cards">${ls.map(card).join("")}</div></section>
+<nav class="pager">${i>0?`<a class="btn" href="#seviye-${LV[i-1].k.toLowerCase()}">← ${LV[i-1].k} ${LV[i-1].name}</a>`:"<span></span>"}${i<LV.length-1?`<a class="btn pri" href="#seviye-${LV[i+1].k.toLowerCase()}">${LV[i+1].k} ${LV[i+1].name} →</a>`:""}</nav>${footer()}`;bindReset()};
 
 /* ---------- ortak alıştırma parçaları ---------- */
 const fillHTML=(items,pre)=>items.map(([s,a],i)=>{const parts=s.split("___");const ans=a.split(",");let h="";parts.forEach((p,j)=>{h+=esc(p);if(j<parts.length-1){const w=Math.max(5,Math.max(...ans[j].split("|").map(z=>z.trim().length))+2);h+=`<input data-a="${esc(ans[j].trim())}" style="width:${w}ch" aria-label="Boşluk ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" id="${pre}-${i}-${j}">`}});return `<div class="q"><span class="n">${i+1}.</span><span class="s">${h}<span class="ans"></span></span></div>`}).join("");
@@ -1295,9 +1357,10 @@ sc.push({kind:"end",head:"Şimdi sıra sende!",sub:"Aşağıdaki alıştırmalar
 let VP=null;
 const videoHTML=x=>`<section class="part"><h2>Video ders</h2><div class="vid" id="vid"><div class="vscreen" id="vscr"></div><div class="vcap" id="vcap">Videoyu başlatmak için ▶ tuşuna bas.</div>
 <button class="vbig" id="vbig" aria-label="Videoyu oynat"><svg viewBox="0 0 60 60" width="64" height="64"><circle cx="30" cy="30" r="28" fill="var(--hl)"/><path d="M24 18l20 12-20 12z" fill="#18235a"/></svg></button></div>
-<div class="vbar"><button class="vb" id="vpp" aria-label="Oynat veya duraklat">▶</button><button class="vb" id="vpr" aria-label="Önceki bölüm">⏮</button><button class="vb" id="vnx" aria-label="Sonraki bölüm">⏭</button><div class="vdots" id="vdots"></div><select id="vsp" aria-label="Hız"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.2">1.2x</option></select><button class="vb" id="vmu" aria-label="Sesi aç veya kapat">🔊</button><button class="vb" id="vfs" aria-label="Tam ekran">⛶</button></div>
+<div class="vbar"><button class="vb" id="vpp" aria-label="Oynat veya duraklat">▶</button><button class="vb" id="vpr" aria-label="Önceki bölüm">⏮</button><button class="vb" id="vnx" aria-label="Sonraki bölüm">⏭</button><div class="vdots" id="vdots"></div><select id="vsp" aria-label="Hız"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.2">1.2x</option></select><button class="vb" id="vmu" aria-label="Sesi aç veya kapat">🔊</button><button class="vb" id="vfs" aria-label="Tam ekran">⛶</button><button class="vb vset" id="vst" aria-label="Ses ayarları" aria-expanded="false">Ses ayarı</button></div>
+<div class="vvoice" id="vvo" hidden><label>Türkçe ses <select data-vsel="tr" aria-label="Türkçe ses"></select></label><label>İngilizce ses <select data-vsel="en" aria-label="İngilizce ses"></select></label><p>Sesler cihazına ve tarayıcına göre değişir. Adında <b>Natural</b>, <b>Online</b> veya <b>Google</b> geçen sesler en doğal olanlardır. En doğal Türkçe ses için bilgisayarda <b>Microsoft Edge</b>, telefonda <b>Chrome</b> kullan.</p></div>
 <p class="vnote">Video, konuyu sesli ve adım adım anlatır. Cihazında Türkçe veya İngilizce ses yoksa altyazı ile devam eder. Ayrıca <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.t+" İngilizce konu anlatımı")}" target="_blank" rel="noopener">YouTube'da bu konuyla ilgili videolara bak ↗</a></p></section>`;
-const initVideo=x=>{const sc=buildScenes(x);const scr=$("vscr"),cap=$("vcap"),dots=$("vdots"),pp=$("vpp"),big=$("vbig");
+const initVideo=x=>{document.querySelectorAll("[data-vsel]").forEach(fillVsel);const sc=buildScenes(x);const scr=$("vscr"),cap=$("vcap"),dots=$("vdots"),pp=$("vpp"),big=$("vbig");
 const st={i:0,s:0,play:false,mute:false,rate:1,stop:null};VP=st;
 dots.innerHTML=sc.map((_,i)=>`<button aria-label="Bölüm ${i+1}" data-i="${i}"></button>`).join("");
 const draw=()=>{const c=sc[st.i];scr.className="vscreen k-"+c.kind;
@@ -1316,6 +1379,7 @@ $("vpr").onclick=()=>go(st.i-1);$("vnx").onclick=()=>go(st.i+1);
 dots.onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
 $("vsp").onchange=e=>{st.rate=+e.target.value};
 $("vmu").onclick=e=>{st.mute=!st.mute;e.currentTarget.textContent=st.mute?"🔇":"🔊";if(st.play){halt();step()}};
+$("vst").onclick=e=>{const v=$("vvo");v.hidden=!v.hidden;e.currentTarget.setAttribute("aria-expanded",!v.hidden);v.querySelectorAll("[data-vsel]").forEach(fillVsel)};
 $("vfs").onclick=()=>{const v=$("vid");try{if(document.fullscreenElement)document.exitFullscreen();else v.requestFullscreen().catch(()=>toast("Tam ekran bu görünümde açılamıyor"))}catch(e){toast("Tam ekran bu görünümde açılamıyor")}};
 st.halt=()=>{st.play=false;halt()};
 draw();scr.querySelectorAll(".vl li").forEach(l=>l.classList.add("show"));scr.querySelector("[data-f]")?.classList.add("show")};
@@ -1324,7 +1388,7 @@ draw();scr.querySelectorAll(".vl li").forEach(l=>l.classList.add("show"));scr.qu
 const lesson=id=>{
 const x=byId[id];const same=L.filter(y=>y.lv===x.lv);const idx=L.indexOf(x);const prev=L[idx-1],next=L[idx+1];
 const W=x.w;const draft=S.w[id]||"";const rule=R.find(r=>r.lesson===id);
-app.innerHTML=`<div class="lesson"><aside class="side"><h3>${x.lv} dersleri</h3>${same.map(y=>`<a href="#${y.id}" class="${y.id===id?"on":""}"><span class="box ${S.done[y.id]?"done":""}">${S.done[y.id]?"✓":""}</span>${esc(y.t)}</a>`).join("")}<h3 style="margin-top:14px">Diğer seviyeler</h3>${LV.filter(l=>l.k!==x.lv).map(l=>`<a href="#${L.find(y=>y.lv===l.k).id}"><span class="tag" style="background:${l.c}">${l.k}</span>${l.name}</a>`).join("")}</aside>
+app.innerHTML=`<div class="lesson"><aside class="side"><h3><a class="sidelv" href="#seviye-${x.lv.toLowerCase()}">${x.lv} dersleri →</a></h3>${same.map(y=>`<a href="#${y.id}" class="${y.id===id?"on":""}"><span class="box ${S.done[y.id]?"done":""}">${S.done[y.id]?"✓":""}</span>${esc(y.t)}</a>`).join("")}<h3 style="margin-top:14px">Diğer seviyeler</h3>${LV.filter(l=>l.k!==x.lv).map(l=>`<a href="#seviye-${l.k.toLowerCase()}"><span class="tag" style="background:${l.c}">${l.k}</span>${l.name}</a>`).join("")}</aside>
 <article class="page"><div class="lvsel"><select id="jump" aria-label="Derse git">${LV.map(l=>`<optgroup label="${l.k} ${l.name}">${L.filter(y=>y.lv===l.k).map(y=>`<option value="${y.id}" ${y.id===id?"selected":""}>${S.done[y.id]?"✓ ":""}${esc(y.t)}</option>`).join("")}</optgroup>`).join("")}</select></div>
 <div class="row"><span class="tag" style="background:${lvc(x.lv)}">${x.lv}</span>${x.exam?'<span class="exam">B1 sınavında çıkacak</span>':""}${rule?`<a class="chip" href="#${rule.id}">Kolay kural kartı →</a>`:""}</div>
 <h1 style="margin-top:10px">${esc(x.t)}</h1><div class="sub">${esc(x.tr)}</div><p class="intro">${x.intro}</p>
@@ -1365,7 +1429,7 @@ const copyText=t=>{try{navigator.clipboard.writeText(t).then(()=>toast("Kopyalan
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let TSEL=new Set();
 const testPick=pre=>{
-if(pre==="b1")TSEL=new Set(L.filter(x=>x.exam).map(x=>x.id));else if(pre&&byId[pre]){TSEL=new Set([pre]);return runTest(15)}
+if(pre==="b1")TSEL=new Set(L.filter(x=>x.exam).map(x=>x.id));else if(pre&&pre.startsWith("lv-"))TSEL=new Set(L.filter(x=>x.lv===pre.slice(3).toUpperCase()).map(x=>x.id));else if(pre&&byId[pre]){TSEL=new Set([pre]);return runTest(15)}
 app.innerHTML=`<div style="padding-top:28px"><article class="page"><h1>Test çöz</h1><p class="intro">Test yapmak istediğin konuları seç. Seçtiğin konulardan karışık boşluk doldurma ve çoktan seçmeli sorular gelir, sonunda hangi konuyu tekrar etmen gerektiğini görürsün.</p>
 <div class="row" style="margin-top:18px"><button class="btn" id="tb1">B1 sınav konuları</button>${LV.map(l=>`<button class="btn" data-lv="${l.k}">Tüm ${l.k}</button>`).join("")}<button class="btn" id="tclr">Temizle</button></div>
 ${LV.map(l=>`<section class="part"><h2 style="display:flex;gap:10px;align-items:center"><span class="tag" style="background:${l.c}">${l.k}</span>${l.name}</h2><div class="pick">${L.filter(x=>x.lv===l.k).map(x=>`<label class="pk"><input type="checkbox" value="${x.id}" ${TSEL.has(x.id)?"checked":""}><span><b>${esc(x.t)}</b><small>${esc(x.tr)}</small></span></label>`).join("")}</div></section>`).join("")}
@@ -1420,7 +1484,7 @@ else{
 app.innerHTML=`<div style="padding-top:28px"><article class="page">${head}<h1 style="margin-top:14px">${esc(T.title)}</h1>
 <div class="lplayer"><button class="lplay" id="lp" aria-label="Dinle"><svg viewBox="0 0 60 60" width="60" height="60"><circle cx="30" cy="30" r="28" fill="var(--hl)" stroke="var(--ink)" stroke-width="2.5"/><path id="lpi" d="M24 18l20 12-20 12z" fill="var(--hlt)"/></svg></button>
 <div class="lmid"><b id="lst">Dinlemek için oynat tuşuna bas</b><div class="lprog"><i id="lpr"></i></div><small id="lsub">${T.p.length} paragraf · İngilizce sesli okuma</small></div>
-<div class="row"><select id="lsp" aria-label="Hız"><option value="0.75">Yavaş</option><option value="0.9" selected>Normal</option><option value="1.05">Hızlı</option></select><button class="btn" id="lre">Baştan</button><button class="btn" id="ltx">Metni göster</button></div></div>
+<div class="row"><select id="lsp" aria-label="Hız"><option value="0.75">Yavaş</option><option value="0.9" selected>Normal</option><option value="1.05">Hızlı</option></select><button class="btn" id="lre">Baştan</button><button class="btn" id="ltx">Metni göster</button></div><label class="lvo">Ses <select data-vsel="en" aria-label="İngilizce ses"></select></label></div>
 <div class="rtext ltext" id="rtext" hidden>${T.p.map((p,k)=>paraHTML(p,k)).join("")}</div>
 <h2 class="qh" style="margin-top:24px">Sorular</h2><p style="color:var(--soft);margin-top:0">Önce dinle, sonra cevapla. Cevabını seçince dinlediğin metinden kanıt gösterilir.</p><div id="eqs">${qHTML}</div><div id="esc" class="row" style="margin-top:16px"></div></article></div>`;
 initListen(T)}
@@ -1439,7 +1503,7 @@ eqs.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b&&LI
 const stopListen=()=>{if(LISTEN){LISTEN.stop();LISTEN=null}};
 const initListen=T=>{const sents=[];T.p.forEach((p,k)=>splitSent(p).forEach(s=>sents.push({s,k})));
 const st={i:0,play:false,cur:null,rate:.9,end:sents.length};LISTEN=st;
-const lp=$("lp"),lst=$("lst"),lpr=$("lpr"),lpi=$("lpi"),tx=$("rtext");
+document.querySelectorAll("[data-vsel]").forEach(fillVsel);const lp=$("lp"),lst=$("lst"),lpr=$("lpr"),lpi=$("lpi"),tx=$("rtext");
 if(!SY||!VO.en){$("lsub").textContent="Bu cihazda İngilizce ses bulunamadı. Metni okuyarak devam edebilirsin.";}
 const icon=p=>lpi.setAttribute("d",p?"M22 18h6v24h-6zM33 18h6v24h-6z":"M24 18l20 12-20 12z");
 const mark=()=>{tx.querySelectorAll(".cur").forEach(c=>c.classList.remove("cur"));tx.querySelectorAll("p").forEach(p=>p.classList.toggle("cur",+p.dataset.p===sents[Math.min(st.i,sents.length-1)].k))};
@@ -1497,13 +1561,15 @@ if(VP&&VP.halt)VP.halt();stopSpeech();stopListen();if(TIMER){clearInterval(TIMER
 let m;
 if(byId[h])lesson(h);
 else if(h==="sinav")examPick(null,null);
+else if(m=h.match(/^sinav-(a1|a2|b1|b2|c1)$/))examPick(m[1].toUpperCase(),null);
+else if(m=h.match(/^seviye-(a1|a2|b1|b2|c1)$/))levelPage(m[1].toUpperCase());
 else if(m=h.match(/^sinav-(a1|a2|b1|b2|c1)-(okuma|dinleme|yazma)$/))exam(m[1].toUpperCase(),m[2],0);
 else if(h==="test")testPick();
 else if(m=h.match(/^test-(.+)$/))testPick(m[1]);
 else if(h==="kurallar")rulesIndex();
 else if(rById[h])rulePage(h);
 else if(h==="yazilarim")writings();
-else{home();if(h.startsWith("seviye-")){const el=$(h);if(el){el.scrollIntoView();return}}}
+else home();
 scrollTo(0,0)};
 addEventListener("hashchange",route);route();
 }
