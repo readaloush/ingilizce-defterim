@@ -256,7 +256,7 @@ textarea{width:100%;min-height:220px;border:2px solid var(--ink);border-radius:1
 .lvb em{font-size:12px;font-style:normal;color:var(--soft)}
 .lvb.on{background:var(--c)}
 .lvb.on b,.lvb.on span,.lvb.on em{color:#fff}
-.skpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .skb{display:flex;gap:12px;align-items:center;text-align:left;padding:16px;border:2px solid var(--ink);border-radius:12px;background:var(--card);box-shadow:4px 4px 0 var(--ink);min-height:100px}
 .skb:hover:not(:disabled){background:var(--grid)}
 .skb:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
@@ -2175,8 +2175,8 @@ const LV=[
 {k:"B1",name:"Orta",c:"var(--b1)",d:"İşte ve okulda bağımsız iletişim: tüm zamanlar, koşul cümleleri, edilgen yapı, dolaylı anlatım."},
 {k:"B2",name:"Orta üstü",c:"var(--b2)",d:"Akıcı ve detaylı anlatım, görüş bildirme, tartışma ve rapor yazma."},
 {k:"C1",name:"İleri",c:"var(--c1)",d:"Akademik ve profesyonel İngilizce: ileri yapılar, vurgu ve resmi üslup."}];
-const SK={okuma:{t:"Okuma",d:"Metni oku, soruları cevapla. Her cevaptan sonra metindeki kanıtı gör."},dinleme:{t:"Dinleme",d:"Metni dinle, soruları cevapla. Cevaptan sonra duyduğun kısım kanıt olarak gelir."},yazma:{t:"Yazma",d:"Süre tut, metnini yaz, kriterlere göre kontrol et ve örnek cevapla karşılaştır."}};
-const ICON={okuma:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M6 10c7-2 13-1 18 3v26c-5-4-11-5-18-3z" fill="var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 10c-7-2-13-1-18 3v26c5-4 11-5 18-3z" fill="var(--hl)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 18h8M11 23h8M11 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+const SK={dilbilgisi:{t:"Tüm konular",d:"Seviyedeki bütün konulardan karışık 30 soru. Konu seçmeden genel sınav."},okuma:{t:"Okuma",d:"Metni oku, soruları cevapla. Her cevaptan sonra metindeki kanıtı gör."},dinleme:{t:"Dinleme",d:"Metni dinle, soruları cevapla. Cevaptan sonra duyduğun kısım kanıt olarak gelir."},yazma:{t:"Yazma",d:"Süre tut, metnini yaz, kriterlere göre kontrol et ve örnek cevapla karşılaştır."}};
+const ICON={dilbilgisi:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><path d="M15 17l3 3 6-6M15 29l3 3 6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 18h6M28 30h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',okuma:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M6 10c7-2 13-1 18 3v26c-5-4-11-5-18-3z" fill="var(--card)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 10c-7-2-13-1-18 3v26c5-4 11-5 18-3z" fill="var(--hl)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 18h8M11 23h8M11 28h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 dinleme:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M9 28v-4a15 15 0 0 1 30 0v4" fill="none" stroke="currentColor" stroke-width="3"/><rect x="6" y="26" width="9" height="14" rx="3" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/><rect x="33" y="26" width="9" height="14" rx="3" fill="var(--hl)" stroke="currentColor" stroke-width="2.5"/></svg>',
 yazma:'<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="7" y="6" width="26" height="36" rx="3" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M12 14h16M12 20h16M12 26h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M38 12l5 5-16 16-7 2 2-7z" fill="var(--hl)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>'};
 ICON.test='<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="4" fill="var(--card)" stroke="currentColor" stroke-width="2.5"/><path d="M15 17l3 3 6-6M15 29l3 3 6-6" stroke="var(--ok)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M28 18h6M28 30h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
@@ -2423,11 +2423,13 @@ $("hwurl").onclick=e=>e.target.select();$("hwcp").onclick=()=>{try{navigator.cli
 const SITE="https://readaloush.github.io/ingilizce-defterim/";
 const LCODES0=["a1-articles-plurals", "a1-prepositions", "a1-present-simple", "a1-pronouns", "a1-there-is-can", "a1-to-be", "a2-adverbs", "a2-comparatives", "a2-future", "a2-past-simple", "a2-present-continuous", "a2-present-perfect", "a2-quantifiers", "b1-all-tenses", "b1-causative", "b1-clauses-of-purpose", "b1-if-clauses", "b1-infinitive-of-purpose", "b1-modal-verbs", "b1-passive-voice", "b1-perfect-vs-past", "b1-question-tags", "b1-relative-clauses", "b1-reported-speech", "b2-future-perfect", "b2-gerund-infinitive", "b2-linking", "b2-passive-reporting", "b2-phrasal-verbs", "b2-used-to", "b2-wish", "c1-academic-style", "c1-advanced-modals", "c1-cleft", "c1-inversion", "c1-participle-clauses"];const LCODES=[...LCODES0,...L.map(x=>x.id).filter(id=>!LCODES0.includes(id)).sort()];
 const homework=h=>{const m=h.match(/^odev-(\d+)-([0-9a-z]+)-([0-9a-z-]+)$/);if(!m)return home();const ids=m[3].split("-").map(c=>LCODES[parseInt(c,36)]).filter(id=>byId[id]);if(!ids.length)return home();TSEL=new Set(ids);runTest(Math.min(40,+m[1]),m[2])};
-const runTest=(n,seed)=>{
+const runTest=(n,seed,ttl)=>{
 const ex=L.filter(x=>TSEL.has(x.id));const rnd=seed?seeded("odev"+seed):Math.random;const shf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pool=shf([...ex.flatMap(x=>x.fill.map(f=>({k:"f",d:f,t:x.t,id:x.id}))),...ex.flatMap(x=>x.mc.map(m=>({k:"m",d:m,t:x.t,id:x.id})))]).slice(0,n);
+const qOf=x=>[...x.fill.map(f=>({k:"f",d:f,t:x.t,id:x.id})),...x.mc.map(m=>({k:"m",d:m,t:x.t,id:x.id}))];
+let pool;if(ttl){/* her konudan eşit sayıda soru */const per=ex.map(x=>shf(qOf(x)));pool=[];let r=0;while(pool.length<n&&per.some(a=>a.length>r)){per.forEach(a=>{if(a[r]&&pool.length<n)pool.push(a[r])});r++}pool=shf(pool)}
+else pool=shf(ex.flatMap(qOf)).slice(0,n);
 const fills=pool.filter(p=>p.k==="f"),mcs=pool.filter(p=>p.k==="m");
-app.innerHTML=`<div style="padding-top:28px"><article class="page">${seed?`<span class="exam">Ödev</span>`:`<a class="chip" href="#test">← Konu seçimine dön</a>`}<h1 style="margin-top:12px">${seed?"Ödev":"Test"}: ${ex.length===1?esc(ex[0].t):ex.length+" konu"}</h1><p class="intro">${pool.length} soru. ${ex.map(x=>esc(x.t)).join(", ")}</p>${seed?`<div class="hwname"><label for="stname"><b>Adın soyadın</b></label><input id="stname" autocomplete="name" placeholder="Örnek: Ayşe Yılmaz" value="${esc((()=>{try{return localStorage.getItem("ingdefter-name")||""}catch(e){return ""}})())}"></div>`:""}
+app.innerHTML=`<div style="padding-top:28px"><article class="page">${seed?`<span class="exam">Ödev</span>`:ttl?`<a class="chip" href="#sinav">← Seviye / tür değiştir</a>`:`<a class="chip" href="#test">← Konu seçimine dön</a>`}<h1 style="margin-top:12px">${ttl?esc(ttl):`${seed?"Ödev":"Test"}: ${ex.length===1?esc(ex[0].t):ex.length+" konu"}`}</h1><p class="intro">${pool.length} soru. ${ex.map(x=>esc(x.t)).join(", ")}</p>${seed?`<div class="hwname"><label for="stname"><b>Adın soyadın</b></label><input id="stname" autocomplete="name" placeholder="Örnek: Ayşe Yılmaz" value="${esc((()=>{try{return localStorage.getItem("ingdefter-name")||""}catch(e){return ""}})())}"></div>`:""}
 ${fills.length?`<section class="part"><h2>Bölüm 1: Boşluk doldurma</h2><div id="fill">${fillHTML(fills.map(p=>p.d),"tf",fills.map(p=>p.id))}</div></section>`:""}
 ${mcs.length?`<section class="part"><h2>Bölüm 2: Çoktan seçmeli</h2><div id="mc">${mcHTML(mcs.map(p=>p.d),"tm",mcs.map(p=>p.id))}</div></section>`:""}
 <div class="row" style="margin-top:24px"><button class="btn pri" id="tc">Testi bitir ve puanla</button>${seed?"":`<button class="btn" id="tnew">Aynı konulardan yeni test</button>`}<span class="score" id="tsc" hidden></span></div><div id="weak" style="margin-top:16px"></div></article></div>`;
@@ -2435,7 +2437,7 @@ const fill=$("fill"),mc=$("mc");
 fill&&fill.querySelectorAll(".q").forEach((q,i)=>q.dataset.t=fills[i].t);
 mc&&mc.querySelectorAll(".mcq").forEach((m,i)=>m.dataset.t=mcs[i].t);
 mc&&bindMC(mc);
-if($("tnew"))$("tnew").onclick=()=>{runTest(n);scrollTo(0,0)};
+if($("tnew"))$("tnew").onclick=()=>{runTest(n,null,ttl);scrollTo(0,0)};
 if($("stname"))$("stname").oninput=e=>{try{localStorage.setItem("ingdefter-name",e.target.value)}catch(_){}};
 $("tc").onclick=()=>{if(seed&&!$("stname").value.trim()){toast("Önce adını yaz");$("stname").focus();return}const wrong={};let ok=0;
 if(fill){checkFill(fill,false);fill.querySelectorAll(".q").forEach(q=>{if(q.querySelector(".ans").textContent)wrong[q.dataset.t]=(wrong[q.dataset.t]||0)+1;else ok++})}
@@ -2460,6 +2462,7 @@ app.querySelectorAll(".skb").forEach(b=>b.onclick=()=>{location.hash=`sinav-${lv
 let LISTEN=null;
 const exam=(lv,sk,ti=0)=>{
 if(sk==="yazma")return examWrite(lv,ti);
+if(sk==="dilbilgisi"){TSEL=new Set(L.filter(x=>x.lv===lv).map(x=>x.id));return runTest(30,null,`${lv} genel sınavı: tüm konular`)}
 const list=X.filter(t=>t.lv===lv&&t.sk===sk);const T=list[ti];
 const head=`<div class="row"><a class="chip" href="#sinav">← Seviye / tür değiştir</a><span class="tag" style="background:${lvc(lv)}">${lv}</span><b>${SK[sk].t} sınavı</b></div><div class="tabs">${list.map((t,i)=>`<button class="${i===ti?"on":""}" data-ti="${i}">Metin ${i+1}: ${esc(t.title)}</button>`).join("")}</div>`;
 const qHTML=T.q.map((q,i)=>`<div class="eq" data-i="${i}"><p><b>${i+1}.</b> ${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${String.fromCharCode(65+j)}) ${esc(o)}</button>`).join("")}</div><div class="evi" hidden></div></div>`).join("");
@@ -2773,7 +2776,7 @@ if(byId[h])lesson(h);
 else if(h==="sinav")examPick(null,null);
 else if(m=h.match(/^sinav-(a1|a2|b1|b2|c1)$/))examPick(m[1].toUpperCase(),null);
 else if(m=h.match(/^seviye-(a1|a2|b1|b2|c1)$/))levelPage(m[1].toUpperCase());
-else if(m=h.match(/^sinav-(a1|a2|b1|b2|c1)-(okuma|dinleme|yazma)$/))exam(m[1].toUpperCase(),m[2],0);
+else if(m=h.match(/^sinav-(a1|a2|b1|b2|c1)-(dilbilgisi|okuma|dinleme|yazma)$/))exam(m[1].toUpperCase(),m[2],0);
 else if(h==="test")testPick();
 else if(m=h.match(/^test-(.+)$/))testPick(m[1]);
 else if(h.startsWith("odev-"))homework(h);
