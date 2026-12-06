@@ -6,7 +6,7 @@ A1'den C1'e kadar Türkçe açıklamalı, ücretsiz İngilizce öğrenme sitesi.
 
 ## Neler var?
 
-- **36 ders (A1, A2, B1, B2, C1):** Türkçe konu anlatımı, tablolar, İngilizce ve Türkçe örnek cümleler
+- **49 ders (A1, A2, B1, B2, C1):** Türkçe konu anlatımı, tablolar, İngilizce ve Türkçe örnek cümleler
 - **Video ders:** her konu sesli ve adım adım anlatılır, altyazılıdır
 - **Alıştırmalar:** boşluk doldurma, çoktan seçmeli ve yazma ödevi
 - **Sınav yap:** seviye seç, sonra okuma, dinleme veya yazma sınavı. Her seviyede 5 okuma ve 5 dinleme metni. Her cevaptan sonra metinden kanıt gösterilir
