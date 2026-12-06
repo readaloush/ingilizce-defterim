@@ -466,6 +466,7 @@ textarea{width:100%;min-height:220px;border:2px solid var(--ink);border-radius:1
 .gin{display:block;width:100%;max-width:640px;margin:16px auto 0;min-height:56px;border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:18px;background:var(--card)}
 @media(max-width:600px){.gopts{grid-template-columns:1fr}.gxp{margin-left:0}}
 </style>
+<style>.pdfbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--hl);color:var(--hlt);box-shadow:4px 4px 0 var(--ink)}.pdfbar>div{flex:1 1 220px}.pdfbar small{opacity:.8}.pdfic{flex:none;display:grid;place-items:center;width:48px;height:58px;background:var(--red);color:#fff;font-weight:800;border-radius:4px 14px 4px 4px;font-size:14px}.pdfbar .btn{background:var(--ink);color:var(--bg);border-color:var(--ink)}</style>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const L=[];
@@ -1961,13 +1962,13 @@ $("wm").onclick=()=>{$("wmod").hidden=false;$("wmod").scrollIntoView({behavior:"
 let TIMER=null;
 
 /* ---------- kolay kurallar ---------- */
-const rulesIndex=()=>{app.innerHTML=`<div style="padding-top:28px"><article class="page"><h1>Kolay kurallar</h1><p class="intro">Her konunun formülü, ne zaman kullanıldığı ve bir örnek cümlesi tek sayfada. Sınavdan önce hızlı tekrar için ideal.</p>
+const rulesIndex=()=>{app.innerHTML=`<div style="padding-top:28px"><article class="page"><h1>Kolay kurallar</h1><p class="intro">Her konunun formülü, ne zaman kullanıldığı ve bir örnek cümlesi tek sayfada. Sınavdan önce hızlı tekrar için ideal.</p><div class="pdfbar"><span class="pdfic">PDF</span><div><b>Tüm kuralları PDF olarak indir</b><br><small>17 sayfa, A4, yazdırmaya hazır. Kapak ve içindekiler dahil.</small></div><a class="btn pri" href="https://readaloush.github.io/ingilizce-defterim/pdf/kolay-kurallar.pdf" target="_blank" rel="noopener">PDF indir ↓</a></div>
 <div class="rcards">${R.map(r=>`<a class="rcard" href="#${r.id}"><b>${esc(r.t)}</b><small>${esc(r.d)}</small><span class="go">Aç →</span></a>`).join("")}</div></article></div>`};
 const rulePage=id=>{const r=rById[id];const L1=byId[r.lesson];
 let body="";
 if(r.verbs){body=`<div class="row" style="margin:16px 0"><input id="vq" class="vq" type="search" placeholder="Fiil ara: go, gitmek..." aria-label="Fiil ara"></div><div class="tw"><table id="vt"><thead><tr><th>V1 (şimdi)</th><th>V2 (geçmiş)</th><th>V3 (perfect / passive)</th><th>Türkçe</th></tr></thead><tbody>${r.verbs.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join("")}</tbody></table></div>`}
 else body=`<div class="rgrid2">${r.items.map(it=>`<div class="rule"><h3>${it.h}</h3>${it.f?`<div class="formula">${it.f}</div>`:""}${it.u?`<p class="ru">${it.u}</p>`:""}<p class="rex">${spk(it.ex)} ${it.ex}</p>${it.tr?`<p class="rtr">${it.tr}</p>`:""}${it.neg?`<p class="rneg"><span>Olumsuz / soru:</span> ${it.neg}</p>`:""}${it.sig?`<p class="rsig"><span>İpucu kelimeler:</span> ${it.sig}</p>`:""}</div>`).join("")}</div>`;
-app.innerHTML=`<div style="padding-top:28px"><article class="page"><a class="chip" href="#kurallar">← Tüm kurallar</a><h1 style="margin-top:12px">${esc(r.t)}</h1><p class="intro">${esc(r.d)}</p>${body}
+app.innerHTML=`<div style="padding-top:28px"><article class="page"><div class="row" style="justify-content:space-between"><a class="chip" href="#kurallar">← Tüm kurallar</a><a class="btn pri" href="https://readaloush.github.io/ingilizce-defterim/pdf/${r.id}.pdf" target="_blank" rel="noopener">Bu sayfayı PDF indir ↓</a></div><h1 style="margin-top:12px">${esc(r.t)}</h1><p class="intro">${esc(r.d)}</p>${body}
 <div class="row" style="margin-top:28px">${L1?`<a class="btn pri" href="#${L1.id}">Detaylı ders ve video: ${esc(L1.t)} →</a><a class="btn" href="#test-${L1.id}">Bu konudan test çöz</a>`:""}</div></article></div>`;
 const vq=$("vq");if(vq)vq.oninput=()=>{const v=vq.value.toLowerCase();$("vt").querySelectorAll("tbody tr").forEach(tr=>tr.hidden=v&&!tr.textContent.toLowerCase().includes(v))}};
 

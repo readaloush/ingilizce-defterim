@@ -11,7 +11,7 @@ A1'den C1'e kadar Türkçe açıklamalı, ücretsiz İngilizce öğrenme sitesi.
 - **Alıştırmalar:** boşluk doldurma, çoktan seçmeli ve yazma ödevi
 - **Sınav yap:** seviye seç, sonra okuma, dinleme veya yazma sınavı. Okuma ve dinlemede her cevaptan sonra metinden kanıt gösterilir
 - **Test:** istediğin konuları seç, karışık sorularla kendini dene, eksik konularını gör
-- **Kolay kurallar:** tüm zamanlar, if cümleleri, modal, passive, reported speech ve daha fazlası tek sayfada; 45 düzensiz fiil tablosu
+- **Kolay kurallar:** tüm zamanlar, if cümleleri, modal, passive, reported speech ve daha fazlası tek sayfada; 45 düzensiz fiil tablosu. Hepsi PDF olarak indirilebilir (pdf klasörü)
 - **Kelime kartları:** A1'den C1'e 200 kelime, sesli okunuş, kart çevirme ve kelime testi
 - **IELTS General:** sınav formatı, mektup ve deneme pratiği (süreli), konuşma Part 1, 2, 3
 - **Günün görevi:** her gün 5 soru ve günlük seri takibi
