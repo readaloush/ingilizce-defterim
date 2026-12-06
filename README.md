@@ -14,6 +14,8 @@ A1'den C1'e kadar Türkçe açıklamalı, ücretsiz İngilizce öğrenme sitesi.
 - **Kolay kurallar:** tüm zamanlar, if cümleleri, modal, passive, reported speech ve daha fazlası tek sayfada; 45 düzensiz fiil tablosu. Hepsi PDF olarak indirilebilir (pdf klasörü)
 - **Kelime kartları:** A1'den C1'e 200 kelime, sesli okunuş, kart çevirme ve kelime testi
 - **IELTS General:** sınav formatı, mektup ve deneme pratiği (süreli), konuşma Part 1, 2, 3
+- **Tekrar kutusu ve hata defteri:** yanlış yapılan her soru kaydedilir, 1, 3, 7 ve 14 gün sonra tekrar sorulur
+- **Seviye belirleme sınavı:** 25 soruda A1-C1 seviyeni bul, nereden başlayacağını gör
 - **Günün görevi:** her gün 5 soru ve günlük seri takibi
 - **Oyunlar:** kelime yarışı, cümle kur, eşleştir, harf bulmaca, dinle ve yaz, telaffuz (mikrofonla). XP, seviye ve rekorlar
 - **Ödev linki:** hoca konuları seçer, link oluşturur. Herkes aynı soruları çözer, sonucunu WhatsApp ile gönderir
@@ -25,6 +27,10 @@ A1'den C1'e kadar Türkçe açıklamalı, ücretsiz İngilizce öğrenme sitesi.
 ## Kullanım
 
 Tek bir `index.html` dosyasıdır. İndirip tarayıcıda açabilir ya da GitHub Pages ile yayınlayabilirsin.
+
+## Eski sürümler
+
+Önceki sürümler `yedek/` klasöründe saklanır. Örnek: [yedek/2026-12-06](https://readaloush.github.io/ingilizce-defterim/yedek/2026-12-06/). Tüm değişikliklerin geçmişi GitHub'daki commit geçmişinde de durur.
 
 ## Hazırlayan
 

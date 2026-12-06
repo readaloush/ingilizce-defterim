@@ -522,6 +522,44 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .startbar{bottom:calc(66px + env(safe-area-inset-bottom))}
 }
 </style>
+<style>
+.nbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--red);color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.heroact{margin-top:20px}
+.rvstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.rvstats div{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--card);display:grid}
+.rvstats div:first-child{background:var(--hl);color:var(--hlt)}
+.rvstats b{font-size:32px;line-height:1}
+.rvstats span{font-weight:700;font-size:14px;opacity:.85}
+.rvdone{text-align:center;padding:30px 10px}
+.rvdone .hand{font-size:26px;color:var(--ok);margin:0}
+.empty{font-size:20px;color:var(--soft);margin:24px 0 14px}
+.hd{border:2px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.hd.ok{border-left-color:var(--ok);opacity:.75}
+.hq{margin:0;font-size:17px;font-weight:500}
+.blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--ink);color:transparent}
+.ha{margin:6px 0 0;color:var(--ok)}
+.hw2{margin:4px 0 0;color:var(--soft);font-size:15px}
+.hm{margin:6px 0 0;font-size:13px;color:var(--soft);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lnk{border:0;background:none;color:var(--red);font-weight:700;text-decoration:underline;padding:4px;min-height:32px}
+.rvrem{display:block;margin:12px 0 4px;padding:10px 14px;border-radius:10px;background:var(--badbg);color:var(--bad);text-decoration:none;font-weight:700}
+.rvrem b{font-size:18px}
+.plb{margin-top:18px;background:var(--grid)}
+.plb i{background:var(--ink)!important;transition:width .3s}
+.plcard{margin-top:20px;border:2px solid var(--ink);border-radius:14px;padding:20px;background:var(--card);box-shadow:4px 4px 0 var(--ink)}
+.pln{margin:0;color:var(--soft);font-weight:700}
+.plt{font-size:20px;font-weight:600;margin:8px 0 16px}
+.opts .idk{border-style:dashed;color:var(--soft)}
+.plres{text-align:center;margin-top:20px;padding:24px;border-radius:16px;background:var(--c);color:#fff;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18)}
+.plres p{margin:0;font-weight:700;opacity:.9}
+.plres b{display:block;font-size:84px;line-height:1;font-weight:800}
+.plres span{font-size:20px;font-weight:700}
+.plbars{display:grid;gap:8px;margin-top:18px}
+.plrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.plrow .pbar{height:14px}
+.plrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.rvstats b{font-size:26px}}
+</style>
+<style>@media(min-width:761px){.topin{flex-wrap:nowrap}.brand,.thm{flex:none}.nav{flex:0 1 auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}.nav::-webkit-scrollbar{display:none}.nav a{flex:none;white-space:nowrap}}@media(min-width:761px) and (max-width:1260px){.nav a{padding:8px 7px;font-size:13px}.thm .thl{display:none}.srch{max-width:180px}}@media(min-width:761px) and (max-width:1180px){.srch{display:none}}</style>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const L=[];
@@ -2069,12 +2107,12 @@ const lvProg=k=>{const ls=L.filter(x=>x.lv===k);return ls.length?ls.reduce((a,x)
 
 /* ---------- üst menü ve arama ---------- */
 const nav=$("nav");
-const NAV=[["sinav","Sınav yap"],["test","Test"],["oyunlar","Oyunlar"],["kelimeler","Kelimeler"],["ielts","IELTS"],["kurallar","Kurallar"],["yazilarim","Yazılarım"]];
+const NAV=[["sinav","Sınav yap"],["test","Test"],["oyunlar","Oyunlar"],["kelimeler","Kelimeler"],["ielts","IELTS"],["kurallar","Kurallar"],["tekrar","Tekrar"],["yazilarim","Yazılarım"]];
 const BN=[["","Ana sayfa",'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'],["dersler","Dersler",'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>'],["oyunlar","Oyunlar",'<rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/>'],["sinav","Sınav",'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8l1.5 1.5L13 7M9 14l1.5 1.5L13 13M15 8.5h1M15 14.5h1"/>'],["menu","Menü",'<path d="M4 7h16M4 12h16M4 17h16"/>']];
 const drawBnav=r=>{const b=$("bnav");if(!b)return;const lvl=(S.last&&byId[S.last]?byId[S.last].lv:"B1").toLowerCase();const sec=r===""?"":r.startsWith("seviye")||byId[r]?"dersler":r.startsWith("oyun")?"oyunlar":r.startsWith("sinav")?"sinav":"menu";const open=document.querySelector(".top").classList.contains("open");
 b.innerHTML=BN.map(([k,t,ic])=>{const on=open?k==="menu":k===sec&&!(k==="menu"&&!["menu"].includes(sec));const href=k==="menu"?"":k==="dersler"?`#seviye-${lvl}`:`#${k}`;return k==="menu"?`<button class="${open?"on":""}" id="bmenu" aria-expanded="${open}"><svg viewBox="0 0 24 24" aria-hidden="true">${open?'<path d="M6 6l12 12M18 6L6 18"/>':ic}</svg><span>${open?"Kapat":t}</span></button>`:`<a href="${href}" class="${on&&!open?"on":""}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${t}</span></a>`}).join("");
 $("bmenu").onclick=()=>{const t=document.querySelector(".top");const o=t.classList.toggle("open");document.body.classList.toggle("menuopen",o);if(o)t.scrollTop=0;drawBnav(location.hash.slice(1))}};
-const drawNav=r=>{document.body.classList.remove("menuopen");document.querySelector(".top").classList.remove("open");$("mbtn").setAttribute("aria-expanded","false");$("navlv").innerHTML=LV.map(l=>`<a href="#seviye-${l.k.toLowerCase()}" style="--c:${l.c}" class="${r==="seviye-"+l.k.toLowerCase()?"on":""}">${l.k} <small>${l.name}</small></a>`).join("");const sec=r.startsWith("sinav")?"sinav":r.startsWith("test")||r.startsWith("odev")?"test":r.startsWith("kural")?"kurallar":r.startsWith("kelime")?"kelimeler":r.startsWith("ielts")?"ielts":r.startsWith("oyun")?"oyunlar":r;nav.innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${sec===h?"on":""}">${t}</a>`).join("")};
+const drawNav=r=>{document.body.classList.remove("menuopen");document.querySelector(".top").classList.remove("open");$("mbtn").setAttribute("aria-expanded","false");$("navlv").innerHTML=LV.map(l=>`<a href="#seviye-${l.k.toLowerCase()}" style="--c:${l.c}" class="${r==="seviye-"+l.k.toLowerCase()?"on":""}">${l.k} <small>${l.name}</small></a>`).join("");const sec=r.startsWith("sinav")?"sinav":r.startsWith("test")||r.startsWith("odev")?"test":r.startsWith("kural")?"kurallar":r.startsWith("kelime")?"kelimeler":r.startsWith("ielts")?"ielts":r.startsWith("oyun")?"oyunlar":r==="hata-defteri"?"tekrar":r;const dn=dueList().length;nav.innerHTML=NAV.map(([h,t])=>`<a href="#${h}" class="${sec===h?"on":""}">${t}${h==="tekrar"&&dn?`<i class="nbadge">${dn}</i>`:""}</a>`).join("")};
 $("mbtn").onclick=()=>{const t=document.querySelector(".top");const o=t.classList.toggle("open");$("mbtn").setAttribute("aria-expanded",o)};
 const q=$("q"),res=$("res");
 q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();if(!v){res.style.display="none";return}
@@ -2091,7 +2129,7 @@ const bindReset=()=>{const b=$("reset");if(!b)return;b.onclick=()=>{if(b.dataset
 const card=x=>{const p=Math.round(prog(x.id)*100);return `<a class="card" href="#${x.id}"><span class="row"><span class="tag" style="background:${lvc(x.lv)}">${x.lv}</span>${x.exam?'<span class="exam">B1 sınavı</span>':""}</span><strong>${esc(x.t)}</strong><small>${esc(x.tr)}</small><span class="meta"><span class="pbar"><i style="width:${p}%"></i></span>${S.done[x.id]?"Bitti ✓":p+"%"}</span></a>`};
 const home=()=>{
 const exams=L.filter(x=>x.exam);const doneN=exams.filter(x=>S.done[x.id]).length;
-app.innerHTML=`${S.last&&byId[S.last]?`<a class="cont" href="#${S.last}"><span class="tag" style="background:${lvc(byId[S.last].lv)}">${byId[S.last].lv}</span><span><small>Kaldığın yerden devam et</small><b>${esc(byId[S.last].t)}</b></span><span class="pbar"><i style="width:${Math.round(prog(S.last)*100)}%"></i></span><em>Devam →</em></a>`:""}<section class="hero"><div><h1>A1'den C1'e İngilizce, tek defterde</h1><p>36 videolu ders, 200 kelime kartı, okuma, dinleme ve yazma sınavları, IELTS hazırlık, konu testleri ve kolay kurallar. Hepsi Türkçe açıklamalı ve sesli.</p><span class="note hand">B1 sınavına kadar: ${doneN} / ${exams.length} konu tamam</span><p class="pick-hint">Başlamak için bir seviyeye dokun →</p></div>
+app.innerHTML=`${S.last&&byId[S.last]?`<a class="cont" href="#${S.last}"><span class="tag" style="background:${lvc(byId[S.last].lv)}">${byId[S.last].lv}</span><span><small>Kaldığın yerden devam et</small><b>${esc(byId[S.last].t)}</b></span><span class="pbar"><i style="width:${Math.round(prog(S.last)*100)}%"></i></span><em>Devam →</em></a>`:""}<section class="hero"><div><h1>A1'den C1'e İngilizce, tek defterde</h1><p>36 videolu ders, 200 kelime kartı, okuma, dinleme ve yazma sınavları, IELTS hazırlık, konu testleri ve kolay kurallar. Hepsi Türkçe açıklamalı ve sesli.</p><span class="note hand">B1 sınavına kadar: ${doneN} / ${exams.length} konu tamam</span><div class="row heroact"><a class="btn pri" href="#seviye-testi">${S.place?`Seviyem: ${S.place.lv} · Tekrar ölç`:"Seviyemi bul (25 soru)"}</a><a class="btn" href="#seviye-${(S.place?S.place.lv:"b1").toLowerCase()}">Derslere başla</a></div></div>
 <div class="stairs">${LV.map((l,i)=>{const n=L.filter(x=>x.lv===l.k).length;const p=Math.round(lvProg(l.k)*100);return `<a class="step" href="#seviye-${l.k.toLowerCase()}" style="background:${l.c};height:${40+i*15}%"><i style="height:${p}%"></i><b>${l.k}</b><span>${l.name}<br>${n} ders</span><em>%${p}</em></a>`}).join("")}</div></section>
 <section class="tools">${[["oyunlar",ICON.oyun,"Oyunlar","5 oyun, XP ve rekorlar. Boş zamanında oyna!"],["sinav",ICON.dinleme,"Sınav yap","Seviyeni seç: okuma, dinleme veya yazma"],["test",ICON.test,"Test çöz","Konuları seç, karışık soru gelsin"],["kelimeler",ICON.kart,"Kelime kartları","A1'den C1'e 200 kelime, sesli"],["ielts",ICON.ielts,"IELTS General","Mektup, deneme ve konuşma pratiği"],["kurallar",ICON.kural,"Kolay kurallar","Formüller ve örnekler tek sayfada"]].map(([h,i,t,d])=>`<a class="tool" href="#${h}"><span class="ti">${i}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}</section>
 ${dailyHTML()}
@@ -2118,10 +2156,19 @@ app.innerHTML=`<nav class="lvtabs" aria-label="Seviyeler">${LV.map(m=>`<a href="
 <nav class="pager">${i>0?`<a class="btn" href="#seviye-${LV[i-1].k.toLowerCase()}">← ${LV[i-1].k} ${LV[i-1].name}</a>`:"<span></span>"}${i<LV.length-1?`<a class="btn pri" href="#seviye-${LV[i+1].k.toLowerCase()}">${LV[i+1].k} ${LV[i+1].name} →</a>`:""}</nav>${footer()}`;bindReset()};
 
 /* ---------- ortak alıştırma parçaları ---------- */
-const fillHTML=(items,pre)=>items.map(([s,a],i)=>{const parts=s.split("___");const ans=a.split(",");let h="";parts.forEach((p,j)=>{h+=esc(p);if(j<parts.length-1){const w=Math.max(5,Math.max(...ans[j].split("|").map(z=>z.trim().length))+2);h+=`<input data-a="${esc(ans[j].trim())}" style="width:${w}ch" aria-label="Boşluk ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" id="${pre}-${i}-${j}">`}});return `<div class="q"><span class="n">${i+1}.</span><span class="s">${h}<span class="ans"></span></span></div>`}).join("");
-const checkFill=(root,show)=>{const qs=[...root.querySelectorAll(".q")];let ok=0;qs.forEach(q=>{const ins=[...q.querySelectorAll("input")];let all=true;ins.forEach(inp=>{if(show)inp.value=inp.dataset.a.split("|")[0];const g=okAns(inp.value,inp.dataset.a);inp.classList.toggle("ok",g);inp.classList.toggle("no",!g);if(!g)all=false});q.querySelector(".ans").textContent=all?"":"→ "+ins.map(i=>i.dataset.a.split("|")[0]).join(" / ");if(all)ok++});return [ok,qs.length]};
-const mcHTML=(items,pre)=>items.map(([qq,o,c,why],i)=>`<div class="mcq" data-c="${c}"><p>${i+1}. ${esc(qq)}</p><div class="opts">${o.map((t,j)=>`<button data-j="${j}" id="${pre}-${i}-${j}">${String.fromCharCode(65+j)}) ${esc(t)}</button>`).join("")}</div><div class="why" hidden><b></b> ${esc(why)}</div></div>`).join("");
-const bindMC=(root,done)=>{root.querySelectorAll(".mcq").forEach(m=>m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const c=+m.dataset.c,j=+b.dataset.j;m.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===c)x.classList.add("ok")});if(j!==c)b.classList.add("no");m.dataset.r=j===c?1:0;const w=m.querySelector(".why");w.hidden=false;w.querySelector("b").textContent=j===c?"Doğru!":"Yanlış.";done&&done()}))};
+/* ---------- hata takibi ---------- */
+const REG=[];const reg=(k,d,src,i,rv)=>{const id=Array.isArray(src)?src[i]:src;REG.push({k,d,id,rv});return REG.length-1};
+const IVL=[1,3,7,14];
+const ekey=(k,d)=>k+":"+d[0];
+const srcTitle=id=>byId[id]?byId[id].t:id&&id.startsWith("kelime-")?"Kelimeler "+id.slice(7).toUpperCase():"Genel";
+const track=(r,ok)=>{const it=REG[+r];if(!it||it.id==null)return;S.err=S.err||{};const key=ekey(it.k,it.d);const e=S.err[key];
+if(it.rv){if(!e)return;e.last=today();if(ok){e.box=(e.box||0)+1;if(e.box>=IVL.length){e.done=true}else e.due=today(IVL[e.box])}else{e.box=0;e.n=(e.n||1)+1;e.due=today(1);e.done=false}save();return}
+if(!ok){S.err[key]={k:it.k,d:it.d,id:it.id,n:(e?e.n||1:0)+1,box:0,due:today(1),first:e?e.first:today(),last:today(),done:false};save()}};
+const dueList=()=>Object.entries(S.err||{}).filter(([k,e])=>!e.done&&e.due<=today());
+const fillHTML=(items,pre,src,rv)=>items.map(([s,a],i)=>{const rf=src!=null?reg("f",[s,a],src,i,rv):"";const parts=s.split("___");const ans=a.split(",");let h="";parts.forEach((p,j)=>{h+=esc(p);if(j<parts.length-1){const w=Math.max(5,Math.max(...ans[j].split("|").map(z=>z.trim().length))+2);h+=`<input data-a="${esc(ans[j].trim())}" style="width:${w}ch" aria-label="Boşluk ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" id="${pre}-${i}-${j}">`}});return `<div class="q" data-ref="${rf}"><span class="n">${i+1}.</span><span class="s">${h}<span class="ans"></span></span></div>`}).join("");
+const checkFill=(root,show)=>{const qs=[...root.querySelectorAll(".q")];let ok=0;qs.forEach(q=>{const ins=[...q.querySelectorAll("input")];let all=true;ins.forEach(inp=>{if(show)inp.value=inp.dataset.a.split("|")[0];const g=okAns(inp.value,inp.dataset.a);inp.classList.toggle("ok",g);inp.classList.toggle("no",!g);if(!g)all=false});q.querySelector(".ans").textContent=all?"":"→ "+ins.map(i=>i.dataset.a.split("|")[0]).join(" / ");if(all)ok++;if(!show&&q.dataset.ref!=="")track(q.dataset.ref,all)});return [ok,qs.length]};
+const mcHTML=(items,pre,src,rv)=>items.map(([qq,o,c,why],i)=>`<div class="mcq" data-c="${c}" data-ref="${src!=null?reg("m",[qq,o,c,why],src,i,rv):""}"><p>${i+1}. ${esc(qq)}</p><div class="opts">${o.map((t,j)=>`<button data-j="${j}" id="${pre}-${i}-${j}">${String.fromCharCode(65+j)}) ${esc(t)}</button>`).join("")}</div><div class="why" hidden><b></b> ${esc(why)}</div></div>`).join("");
+const bindMC=(root,done)=>{root.querySelectorAll(".mcq").forEach(m=>m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const c=+m.dataset.c,j=+b.dataset.j;m.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===c)x.classList.add("ok")});if(j!==c)b.classList.add("no");m.dataset.r=j===c?1:0;if(m.dataset.ref!=="")track(m.dataset.ref,j===c);const w=m.querySelector(".why");w.hidden=false;w.querySelector("b").textContent=j===c?"Doğru!":"Yanlış.";done&&done()}))};
 const tableHTML=t=>`<div class="tw"><table><thead><tr>${t[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const secHTML=s=>`<h3>${s.h}</h3>${s.p?`<p>${s.p}</p>`:""}${s.f?`<div class="formula">${s.f}</div>`:""}${s.table?tableHTML(s.table):""}${s.ex?`<ul class="exs">${s.ex.map(([e,t])=>`<li><span class="en">${spk(e.replace(/\(.*?\)/g,""))}<span>${e}</span></span><span class="tr">${t}</span></li>`).join("")}</ul>`:""}${s.note?`<div class="tip">${s.note}</div>`:""}`;
 const words=t=>(t.trim().match(/[A-Za-zÀ-ÿ'’-]+/g)||[]).length;
@@ -2175,9 +2222,9 @@ app.innerHTML=`<div class="lesson"><aside class="side"><h3><a class="sidelv" hre
 <h1 style="margin-top:10px">${esc(x.t)}</h1><div class="sub">${esc(x.tr)}</div><p class="intro">${x.intro}</p>
 ${videoHTML(x)}
 <section class="part"><h2>Konu anlatımı</h2>${x.sec.map(secHTML).join("")}</section>
-<section class="part" id="p-fill"><h2>Alıştırma 1: Boşluk doldurma</h2><p style="color:var(--soft)">Parantez içindeki fiili doğru şekle sok. Kısaltma (don't) da açık hali (do not) da kabul edilir. Enter ile sonraki boşluğa geçebilirsin.</p><div id="fill">${fillHTML(x.fill,"f")}</div>
+<section class="part" id="p-fill"><h2>Alıştırma 1: Boşluk doldurma</h2><p style="color:var(--soft)">Parantez içindeki fiili doğru şekle sok. Kısaltma (don't) da açık hali (do not) da kabul edilir. Enter ile sonraki boşluğa geçebilirsin.</p><div id="fill">${fillHTML(x.fill,"f",x.id)}</div>
 <div class="row" style="margin-top:14px"><button class="btn pri" id="fc">Kontrol et</button><button class="btn" id="fs">Cevapları göster</button><button class="btn" id="fr">Temizle</button><span class="score" id="fsc" hidden></span></div></section>
-<section class="part" id="p-mc"><h2>Alıştırma 2: Çoktan seçmeli</h2><div id="mc">${mcHTML(x.mc,"m")}</div><div class="row" style="margin-top:14px"><span class="score" id="msc" hidden></span><button class="btn" id="mr">Yeniden çöz</button></div></section>
+<section class="part" id="p-mc"><h2>Alıştırma 2: Çoktan seçmeli</h2><div id="mc">${mcHTML(x.mc,"m",x.id)}</div><div class="row" style="margin-top:14px"><span class="score" id="msc" hidden></span><button class="btn" id="mr">Yeniden çöz</button></div></section>
 <section class="part" id="p-w"><h2>Alıştırma 3: Yazma ödevi</h2><p class="wtask">${esc(W.task)}</p><p style="color:var(--soft);margin-top:4px">En az ${W.min} kelime. Yazarken bunları kullanmaya çalış:</p>
 <ul class="chk">${W.check.map((c,i)=>`<li><label><input type="checkbox" id="wk-${i}" ${(S.wc[id+"-"+i])?"checked":""}> ${esc(c)}</label></li>`).join("")}</ul>
 <textarea id="wt" placeholder="Buraya İngilizce yaz... Yazın otomatik kaydedilir." spellcheck="true" lang="en">${esc(draft)}</textarea>
@@ -2195,7 +2242,7 @@ fill.addEventListener("keydown",e=>{if(e.key==="Enter"){const ins=[...fill.query
 const mc=$("mc"),msc=$("msc");
 const mcDone=()=>{const all=[...mc.querySelectorAll(".mcq")];const d=all.filter(m=>m.dataset.r!=null);if(d.length===all.length){const o=d.filter(m=>m.dataset.r==1).length;msc.hidden=false;msc.textContent=`${o} / ${all.length}`;S.mc[id]=o/all.length;save()}};
 bindMC(mc,mcDone);
-$("mr").onclick=()=>{mc.innerHTML=mcHTML(x.mc,"m");msc.hidden=true;bindMC(mc,mcDone)};
+$("mr").onclick=()=>{mc.innerHTML=mcHTML(x.mc,"m",x.id);msc.hidden=true;bindMC(mc,mcDone)};
 const wt=$("wt"),wc=$("wc");
 const upd=()=>{const n=words(wt.value);wc.textContent=`${n} / ${W.min} kelime`;wc.style.color=n>=W.min?"var(--ok)":"var(--soft)"};upd();
 let tm;wt.addEventListener("input",()=>{upd();clearTimeout(tm);tm=setTimeout(()=>{S.w[id]=wt.value;S.wc[id]=words(wt.value)>=W.min;save()},400)});
@@ -2230,11 +2277,11 @@ const LCODES=L.map(x=>x.id).sort();
 const homework=h=>{const m=h.match(/^odev-(\d+)-([0-9a-z]+)-([0-9a-z-]+)$/);if(!m)return home();const ids=m[3].split("-").map(c=>LCODES[parseInt(c,36)]).filter(id=>byId[id]);if(!ids.length)return home();TSEL=new Set(ids);runTest(Math.min(40,+m[1]),m[2])};
 const runTest=(n,seed)=>{
 const ex=L.filter(x=>TSEL.has(x.id));const rnd=seed?seeded("odev"+seed):Math.random;const shf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pool=shf([...ex.flatMap(x=>x.fill.map(f=>({k:"f",d:f,t:x.t}))),...ex.flatMap(x=>x.mc.map(m=>({k:"m",d:m,t:x.t})))]).slice(0,n);
+const pool=shf([...ex.flatMap(x=>x.fill.map(f=>({k:"f",d:f,t:x.t,id:x.id}))),...ex.flatMap(x=>x.mc.map(m=>({k:"m",d:m,t:x.t,id:x.id})))]).slice(0,n);
 const fills=pool.filter(p=>p.k==="f"),mcs=pool.filter(p=>p.k==="m");
 app.innerHTML=`<div style="padding-top:28px"><article class="page">${seed?`<span class="exam">Ödev</span>`:`<a class="chip" href="#test">← Konu seçimine dön</a>`}<h1 style="margin-top:12px">${seed?"Ödev":"Test"}: ${ex.length===1?esc(ex[0].t):ex.length+" konu"}</h1><p class="intro">${pool.length} soru. ${ex.map(x=>esc(x.t)).join(", ")}</p>${seed?`<div class="hwname"><label for="stname"><b>Adın soyadın</b></label><input id="stname" autocomplete="name" placeholder="Örnek: Ayşe Yılmaz" value="${esc((()=>{try{return localStorage.getItem("ingdefter-name")||""}catch(e){return ""}})())}"></div>`:""}
-${fills.length?`<section class="part"><h2>Bölüm 1: Boşluk doldurma</h2><div id="fill">${fillHTML(fills.map(p=>p.d),"tf")}</div></section>`:""}
-${mcs.length?`<section class="part"><h2>Bölüm 2: Çoktan seçmeli</h2><div id="mc">${mcHTML(mcs.map(p=>p.d),"tm")}</div></section>`:""}
+${fills.length?`<section class="part"><h2>Bölüm 1: Boşluk doldurma</h2><div id="fill">${fillHTML(fills.map(p=>p.d),"tf",fills.map(p=>p.id))}</div></section>`:""}
+${mcs.length?`<section class="part"><h2>Bölüm 2: Çoktan seçmeli</h2><div id="mc">${mcHTML(mcs.map(p=>p.d),"tm",mcs.map(p=>p.id))}</div></section>`:""}
 <div class="row" style="margin-top:24px"><button class="btn pri" id="tc">Testi bitir ve puanla</button>${seed?"":`<button class="btn" id="tnew">Aynı konulardan yeni test</button>`}<span class="score" id="tsc" hidden></span></div><div id="weak" style="margin-top:16px"></div></article></div>`;
 const fill=$("fill"),mc=$("mc");
 fill&&fill.querySelectorAll(".q").forEach((q,i)=>q.dataset.t=fills[i].t);
@@ -2344,12 +2391,12 @@ const today=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return `${d.getF
 const seeded=seed=>{let x=0;for(const c of seed)x=(x*31+c.charCodeAt(0))%2147483647;return()=>(x=x*16807%2147483647)/2147483647};
 let DAILY=null;
 const dailyHTML=()=>{S.streak=S.streak||{n:0,last:""};S.daily=S.daily||{};const r=seeded(today());const pickN=(arr,n)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
-const fills=pickN(L.flatMap(x=>x.fill.map(f=>({d:f,t:x.t}))),3),mcs=pickN(L.flatMap(x=>x.mc.map(m=>({d:m,t:x.t}))),2);DAILY={fills,mcs};
+const fills=pickN(L.flatMap(x=>x.fill.map(f=>({d:f,t:x.t,id:x.id}))),3),mcs=pickN(L.flatMap(x=>x.mc.map(m=>({d:m,t:x.t,id:x.id}))),2);DAILY={fills,mcs};
 const done=S.daily[today()];const alive=S.streak.last===today()||S.streak.last===today(-1);const n=alive?S.streak.n:0;
 const days=[...Array(7)].map((_,i)=>today(i-6));
 return `<section class="sec panel daily"><div class="dhead"><div><h2>Günün görevi</h2><p class="dsub">Her gün 5 yeni soru. Her gün çöz, serini büyüt.</p></div><div class="streak"><b>${n}</b><span>günlük seri</span><div class="dots">${days.map(d=>`<i class="${S.daily[d]!=null?"on":""}" title="${d}"></i>`).join("")}</div><a class="dxp" href="#oyunlar">${S.xp||0} XP · Seviye ${Math.floor((S.xp||0)/100)+1}</a></div></div>
-${done!=null?`<p class="hand dok">Bugünün görevi tamam: ${done} / 5. Yarın yeni sorular seni bekliyor!</p>`:""}
-<div id="dfill">${fillHTML(fills.map(f=>f.d),"df")}</div><div id="dmc">${mcHTML(mcs.map(m=>m.d),"dm")}</div>
+${dueList().length?`<a class="rvrem" href="#tekrar"><b>${dueList().length}</b> soru tekrar kutunda seni bekliyor. Tekrar et →</a>`:""}${done!=null?`<p class="hand dok">Bugünün görevi tamam: ${done} / 5. Yarın yeni sorular seni bekliyor!</p>`:""}
+<div id="dfill">${fillHTML(fills.map(f=>f.d),"df",fills.map(f=>f.id))}</div><div id="dmc">${mcHTML(mcs.map(m=>m.d),"dm",mcs.map(m=>m.id))}</div>
 <div class="row" style="margin-top:14px"><button class="btn pri" id="dgo">Görevi bitir</button><span class="score" id="dsc" hidden></span></div></section>`};
 const bindDaily=()=>{const mc=$("dmc");if(!mc)return;bindMC(mc);$("dgo").onclick=()=>{if([...$("dfill").querySelectorAll("input")].some(i=>!i.value.trim())||[...mc.querySelectorAll(".mcq")].some(m=>m.dataset.r==null)){toast("Önce 5 sorunun hepsini cevapla");return}const [o]=checkFill($("dfill"),false);const m=[...mc.querySelectorAll(".mcq")].filter(x=>x.dataset.r==1).length;const sc=o+m;$("dsc").hidden=false;$("dsc").textContent=`${sc} / 5`;
 const t=today();if(S.daily[t]==null){S.streak=S.streak||{n:0,last:""};S.streak.n=S.streak.last===today(-1)?S.streak.n+1:(S.streak.last===t?S.streak.n:1);S.streak.last=t;S.xp=(S.xp||0)+20;toast(`Harika! +20 XP · Serin: ${S.streak.n} gün`)}S.daily[t]=Math.max(S.daily[t]||0,sc);save();
@@ -2364,7 +2411,7 @@ const shell=inner=>`<div style="padding-top:28px"><article class="page"><div cla
 const bindTabs=()=>app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>vocabLevel(k,b.dataset.m));
 if(mode==="liste"){app.innerHTML=shell(`<div class="tw" style="margin-top:18px"><table class="stack"><thead><tr><th>İngilizce</th><th>Türkçe</th><th>Örnek</th></tr></thead><tbody>${ws.map(w=>`<tr><td><span class="row" style="gap:6px;flex-wrap:nowrap">${spk(w[0])}<b>${esc(w[0])}</b></span></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</tbody></table></div>`);bindTabs();return}
 if(mode==="test"){const r=shuffle([...ws]).slice(0,10);const qs=r.map((w,i)=>{const rev=i%2===1;const wrong=shuffle(ws.filter(x=>x!==w)).slice(0,3);const opts=shuffle([w,...wrong]);return [rev?`“${w[1]}” İngilizcede nedir?`:`“${w[0]}” ne demek?`,opts.map(o=>rev?o[0]:o[1]),opts.indexOf(w),`${w[0]} = ${w[1]}. ${w[2]}`]});
-app.innerHTML=shell(`<div id="vmc" style="margin-top:10px">${mcHTML(qs,"vq")}</div><div class="row" style="margin-top:14px"><span class="score" id="vsc" hidden></span><button class="btn pri" id="vnew">Yeni test</button></div>`);bindTabs();
+app.innerHTML=shell(`<div id="vmc" style="margin-top:10px">${mcHTML(qs,"vq","kelime-"+k.toLowerCase())}</div><div class="row" style="margin-top:14px"><span class="score" id="vsc" hidden></span><button class="btn pri" id="vnew">Yeni test</button></div>`);bindTabs();
 const mc=$("vmc");bindMC(mc,()=>{const all=[...mc.querySelectorAll(".mcq")];const d=all.filter(m=>m.dataset.r!=null);if(d.length===all.length){const o=d.filter(m=>m.dataset.r==1).length;$("vsc").hidden=false;$("vsc").textContent=`${o} / ${all.length}`}});$("vnew").onclick=()=>vocabLevel(k,"test");return}
 let deck=[];let i=0;
 const build=()=>{deck=shuffle(ws.filter(w=>!only||!S.vk[w[0]]));i=0};build();
@@ -2522,6 +2569,47 @@ rec.onend=()=>{mic.classList.remove("on");rec=null;if(st.textContent.startsWith(
 try{rec.start()}catch(e){st.textContent="Mikrofon başlatılamadı."}}};draw()};
 const GFN={hiz:gHiz,cumle:gCumle,eslestir:gEsle,harf:gHarf,dinle:gDinle,soyle:gSoyle};
 
+
+/* ---------- tekrar kutusu ve hata defteri ---------- */
+const review=(tab)=>{S.err=S.err||{};const all=Object.entries(S.err);const due=dueList();const active=all.filter(([k,e])=>!e.done);const done=all.filter(([k,e])=>e.done);
+const head=`<div style="padding-top:28px"><article class="page"><h1>Tekrar kutusu</h1><p class="intro">Yanlış yaptığın her soru buraya düşer. Site onu <b>1, 3, 7 ve 14 gün</b> sonra tekrar sorar. Dört kez üst üste doğru yaparsan "öğrenildi" olur. Bilimsel olarak en kalıcı öğrenme yöntemi budur.</p>
+<div class="rvstats"><div><b>${due.length}</b><span>bugün tekrar</span></div><div><b>${active.length}</b><span>hata defterinde</span></div><div><b>${done.length}</b><span>öğrenildi</span></div></div>
+<div class="tabs"><a href="#tekrar" class="${tab!=="defter"?"on":""}">Bugünkü tekrar</a><a href="#hata-defteri" class="${tab==="defter"?"on":""}">Hata defteri</a></div>`;
+if(tab==="defter"){const groups={};active.concat(done).forEach(([k,e])=>{(groups[e.id]=groups[e.id]||[]).push([k,e])});
+const ids=Object.keys(groups);
+app.innerHTML=head+(ids.length?`<div class="row" style="margin-top:16px"><label class="row" style="gap:8px">Konu: <select id="hdf"><option value="">Hepsi (${all.length})</option>${ids.map(id=>`<option value="${esc(id)}">${esc(srcTitle(id))} (${groups[id].length})</option>`).join("")}</select></label></div>
+<div id="hdl">${ids.map(id=>`<section class="part hdg" data-id="${esc(id)}"><h2 style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${byId[id]?`<span class="tag" style="background:${lvc(byId[id].lv)}">${byId[id].lv}</span>`:""}${esc(srcTitle(id))}${byId[id]?`<a class="chip" href="#${id}">Derse git →</a>`:""}</h2>${groups[id].map(([k,e])=>{const q=e.k==="f"?esc(e.d[0]).replace(/___/g,'<span class="blank">___</span>'):esc(e.d[0]);const ans=e.k==="f"?e.d[1].split(",").map(a=>a.split("|")[0].trim()).join(" / "):e.d[1][e.d[2]];
+return `<div class="hd ${e.done?"ok":""}"><p class="hq">${q}</p><p class="ha"><b>Doğru cevap:</b> ${esc(ans)}</p>${e.k==="m"&&e.d[3]?`<p class="hw2">${esc(e.d[3])}</p>`:""}<p class="hm">${e.done?"Öğrenildi ✓":`${e.n||1} kez yanlış · sonraki tekrar: ${e.due<=today()?"bugün":e.due.split("-").reverse().join(".")}`}<button class="lnk" data-del="${esc(k)}">Sil</button></p></div>`}).join("")}</section>`).join("")}</div>`:`<p class="hand empty">Hata defterin boş. Ders alıştırmalarında, testlerde ve günün görevinde yanlış yaptığın sorular buraya gelir.</p><a class="btn pri" href="#test">Test çöz</a>`)+`</article></div>`;
+const f=$("hdf");if(f)f.onchange=()=>app.querySelectorAll(".hdg").forEach(g=>g.hidden=f.value&&g.dataset.id!==f.value);
+app.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{delete S.err[b.dataset.del];save();review("defter")});return}
+const pick=shuffle(due).slice(0,15);const fills=pick.filter(([k,e])=>e.k==="f"),mcs=pick.filter(([k,e])=>e.k==="m");
+app.innerHTML=head+(pick.length?`<p style="margin-top:18px"><b>${pick.length}</b> soru tekrar zamanı geldi${due.length>15?` (toplam ${due.length}, 15'er 15'er gelir)`:""}.</p>
+${fills.length?`<section class="part"><h2>Boşluk doldurma</h2><div id="rfill">${fillHTML(fills.map(([k,e])=>e.d),"rf",fills.map(([k,e])=>e.id),true)}</div></section>`:""}
+${mcs.length?`<section class="part"><h2>Çoktan seçmeli</h2><div id="rmc">${mcHTML(mcs.map(([k,e])=>e.d),"rm",mcs.map(([k,e])=>e.id),true)}</div></section>`:""}
+<div class="row" style="margin-top:20px"><button class="btn pri" id="rgo">Tekrarı bitir</button><span class="score" id="rsc" hidden></span></div>`:`<div class="rvdone"><p class="hand">Bugün tekrar edilecek soru yok!</p><p>${active.length?`Hata defterinde ${active.length} soru var, zamanı gelince burada karşına çıkacaklar.`:"Yanlış yaptığın sorular burada birikecek."}</p><div class="row" style="justify-content:center"><a class="btn pri" href="#test">Test çöz</a><a class="btn" href="#hata-defteri">Hata defterine bak</a></div></div>`)+`</article></div>`;
+const mc=$("rmc");if(mc)bindMC(mc);const go=$("rgo");if(go)go.onclick=()=>{let ok=0,n=0;const rf=$("rfill");if(rf){const [o,t]=checkFill(rf,false);ok+=o;n+=t}if(mc){const ms=[...mc.querySelectorAll(".mcq")];ms.forEach(m=>{if(m.dataset.r==null){track(m.dataset.ref,false);m.dataset.r=0}});ok+=ms.filter(m=>m.dataset.r==1).length;n+=ms.length}
+$("rsc").hidden=false;$("rsc").textContent=`${ok} / ${n}`;go.disabled=true;addXP(ok*3);toast(ok?`+${ok*3} XP · Doğrular bir sonraki aşamaya geçti`:"Yanlışlar yarın tekrar sorulacak")}};
+
+/* ---------- seviye belirleme sınavı ---------- */
+const placement=()=>{const qs=[];LV.forEach(l=>{const pool=shuffle(L.filter(x=>x.lv===l.k).flatMap(x=>x.mc.map(m=>({d:m,id:x.id,lv:l.k}))));qs.push(...pool.slice(0,5))});
+const prev=S.place;
+app.innerHTML=`<div style="padding-top:28px"><article class="page"><span class="exam">25 soru · yaklaşık 10 dakika</span><h1 style="margin-top:10px">Seviye belirleme sınavı</h1><p class="intro">A1'den C1'e doğru zorlaşan 25 soru. Bilmediğin soruyu tahmin etmek yerine "Bilmiyorum"u seç, sonuç daha doğru çıkar. Sonunda seviyeni ve nereden başlaman gerektiğini göreceksin.</p>${prev?`<p class="tip tipb">Önceki sonucun: <b>${prev.lv}</b> (${prev.date.split("-").reverse().join(".")})</p>`:""}
+<div class="pbar big plb"><i id="plp" style="width:0%"></i></div><div id="plq"></div></article></div>`;
+let i=0;const res=[];const box=$("plq");
+const draw=()=>{$("plp").style.width=(i/qs.length*100)+"%";if(i>=qs.length)return finish();const q=qs[i];const [qq,o,c]=q.d;
+box.innerHTML=`<div class="plcard"><p class="pln">Soru ${i+1} / ${qs.length}</p><p class="plt">${esc(qq)}</p><div class="opts">${o.map((t,j)=>`<button data-j="${j}">${String.fromCharCode(65+j)}) ${esc(t)}</button>`).join("")}<button data-j="-1" class="idk">Bilmiyorum</button></div></div>`;
+box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;const ok=j===c;res.push({lv:q.lv,ok,id:q.id});if(!ok){const r=reg("m",q.d,q.id,0);track(r,false)}i++;draw()})};
+const finish=()=>{const per={};LV.forEach(l=>per[l.k]=res.filter(r=>r.lv===l.k&&r.ok).length);let lv="A1";for(const l of LV){if(per[l.k]>=3)lv=l.k;else break}
+const nextLv=LV[Math.min(LV.findIndex(l=>l.k===lv)+(per[lv]>=4&&lv!=="C1"?1:0),4)].k;
+S.place={lv,date:today(),per};save();addXP(20);
+const weak=[...new Set(res.filter(r=>!r.ok&&LV.findIndex(l=>l.k===r.lv)<=LV.findIndex(l=>l.k===lv)).map(r=>r.id))].slice(0,6);
+box.innerHTML=`<div class="plres" style="--c:${lvc(lv)}"><p>Senin seviyen</p><b>${lv}</b><span>${LV.find(l=>l.k===lv).name}</span></div>
+<div class="plbars">${LV.map(l=>`<div class="plrow"><span class="tag" style="background:${l.c}">${l.k}</span><div class="pbar"><i style="width:${per[l.k]/5*100}%;background:${l.c}"></i></div><b>${per[l.k]} / 5</b></div>`).join("")}</div>
+<p class="intro">${lv===nextLv?`${lv} seviyesindeki derslerden başlamanı öneririm. Zayıf olduğun konuları tamamladıktan sonra bir üst seviyeye geç.`:`${lv} seviyesini iyi biliyorsun. <b>${nextLv}</b> derslerine başlayabilirsin.`}</p>
+${weak.length?`<div class="tip tipb"><b>Önce bu konulara bak:</b> ${weak.map(id=>`<a href="#${id}">${esc(byId[id].t)}</a>`).join(", ")}</div>`:""}
+<div class="row" style="margin-top:18px"><a class="btn pri" href="#seviye-${nextLv.toLowerCase()}">${nextLv} derslerine başla →</a><a class="btn" href="#hata-defteri">Yanlışlarımı gör</a><button class="btn" id="plre">Tekrar çöz</button></div><p style="color:var(--soft);font-size:14px;margin-top:12px">Yanlış yaptığın sorular tekrar kutuna eklendi. +20 XP kazandın.</p>`;
+$("plre").onclick=placement;$("plp").style.width="100%"};draw()};
+
 /* ---------- yazılarım ---------- */
 const writings=()=>{
 const ws=Object.entries(S.w).filter(([k,v])=>v&&v.trim());
@@ -2549,6 +2637,9 @@ else if(m=h.match(/^kelimeler-(a1|a2|b1|b2|c1)$/))vocabLevel(m[1].toUpperCase(),
 else if(h==="ielts"||h==="ielts-mektup"||h==="ielts-deneme"||h==="ielts-konusma")ielts(h);
 else if(rById[h])rulePage(h);
 else if(h==="yazilarim")writings();
+else if(h==="tekrar")review("bugun");
+else if(h==="hata-defteri")review("defter");
+else if(h==="seviye-testi")placement();
 else home();
 scrollTo(0,0)};
 addEventListener("hashchange",route);route();

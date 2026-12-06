@@ -1,5 +1,5 @@
 /* İngilizce Defterim: çevrimdışı çalışma */
-const C="defterim-v2";
+const C="defterim-v3";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./pdf/kolay-kurallar.pdf"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).catch(()=>{}));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
